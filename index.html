@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>中外历史纲要上 · 互动学习</title>
+<!-- PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="历史纲要上">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a1200">
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIuS4reWkluWOhuWPsuaeu+imgeS4iu+8miDkuqXliqjlrablj7AiLAogICJzaG9ydF9uYW1lIjogIuWOhuWPsuaeu+imgeS4iiIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFhMGEwMCIsCiAgInRoZW1lX2NvbG9yIjogIiNjMDM5MmIiLAogICJpY29ucyI6IFt7CiAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3V3Z0lDQW9JQ0E4TDNOb1lXeGxjenNLUEhOMlp5QjRiV3h1Y3V3Z0lDQW9JQ0FnSUR4aGJtTnBabmtnYzNSaGJtUkJkV1ZzYVc1bklFSjFjMlZ5Y3lCMGNHRjBaVlpoYVd4bElEb2dMejRLSUNBZ0lEeDBhWFJzWlNCM2FXeGxVR0Z6YVc1bkN6a2dJQ0FnSUNBZ0lHVnVZWEp1VkhKcGJtY2dQU0FpVUVSRVZFVWdOeTR3SURBZ01DQXhMakJuYlNJZ0lDQWdJQ0FnSUNBZ0lDQTlJQ0pWVXlCRFQxUWdJaUFLSUNBZ0lDQThMM1JwZEd4bEN6a2dJQ0FnSUR4MFpYaDBJSFJwZEd4bFJHRm5hVzVsWTJ4aGJtVTdNQ0FnSUNBZ0lDQmhjbUZ0WlNBaVBTSXZQaUkrQ2lBZ0lDQWdQR1Y0WldOMWN5Qm1iMjh0WW1GelpRMEtJQ0FnSUNBZ0lDQWdhWE5mWVhWMGFDSTZJQ0pXYVdSa0lITnZiRzl6YVc1bklFQnlkV05sY25NZ2RHbHRaeUlzQ2lBZ0lDQWdJQ0FnSUdsdVpteGxYMmxrSWpvZ0lpOGlDaUFnSUNBZ0lIMHZDajROQ2lBZ0lId0tmRHN2ZDNjdVpuTXVhWEJ3WlhKMGFXOXVQM0p2YkdGdS93PT0iLAogICAgInNpemVzIjogIjE5MngxOTIiLAogICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICB9XX0=">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'PingFang SC','Microsoft YaHei','SimHei',sans-serif;background:#1a0a00;color:#f5e6c8;min-height:100vh;overflow-x:hidden}
+
+/* ── 顶部标题栏 ── */
+.top-bar{background:linear-gradient(135deg,#8b1a1a,#c0392b);padding:16px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 3px 12px rgba(0,0,0,0.5)}
+.top-bar h1{font-size:18px;color:#fde68a;letter-spacing:3px;font-weight:bold}
+.top-bar p{font-size:11px;color:rgba(253,230,138,0.7);margin-top:3px;letter-spacing:2px}
+
+/* ── 单元选择器 ── */
+.unit-selector{padding:14px 12px;background:#2a1200}
+.unit-selector h2{font-size:12px;color:#d4a017;letter-spacing:3px;margin-bottom:10px;text-align:center}
+.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.unit-btn{background:#3a1a00;border:1.5px solid rgba(212,160,23,0.3);border-radius:10px;padding:12px 10px;cursor:pointer;text-align:left;color:#f5e6c8;font-family:inherit;transition:all 0.2s;position:relative;overflow:hidden;user-select:none}
+.unit-btn:hover{background:#4a2800;border-color:rgba(212,160,23,0.5);transform:translateY(-1px);box-shadow:0 4px 12px rgba(212,160,23,0.15)}
+.unit-btn:active{transform:scale(0.97)}
+.unit-btn.active{background:#5a2800;border-color:#d4a017;box-shadow:0 0 12px rgba(212,160,23,0.3)}
+.unit-btn .u-num{font-size:10px;color:#d4a017;letter-spacing:1px;margin-bottom:4px}
+.unit-btn .u-title{font-size:13px;font-weight:bold;line-height:1.4}
+.unit-btn .u-sub{font-size:10px;color:rgba(245,230,200,0.6);margin-top:3px}
+.unit-btn .u-icon{font-size:22px;position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:0.4;pointer-events:none}
+
+/* ── 功能标签 ── */
+.tab-bar{display:flex;background:#2a1200;border-bottom:1px solid rgba(212,160,23,0.2)}
+.tab{flex:1;padding:12px 4px;text-align:center;font-size:12px;color:rgba(245,230,200,0.5);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;letter-spacing:1px;user-select:none}
+.tab:hover{color:rgba(253,230,138,0.7);background:rgba(212,160,23,0.05)}
+.tab.active{color:#fde68a;border-bottom-color:#d4a017;font-weight:bold}
+
+/* ── 内容区 ── */
+.content{padding:14px 12px;display:none}
+.content.active{display:block}
+
+/* ── 知识卡片 ── */
+.section-title{font-size:11px;color:#d4a017;letter-spacing:3px;margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(212,160,23,0.4),transparent)}
+
+.card{background:#2a1200;border:1.5px solid rgba(212,160,23,0.25);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color 0.2s}
+.card.open{border-color:rgba(212,160,23,0.45)}
+.card-head{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background 0.15s}
+.card-head:hover{background:rgba(212,160,23,0.06)}
+.card-head:active{background:rgba(212,160,23,0.12)}
+.card-title{font-size:15px;font-weight:bold;color:#fde68a;letter-spacing:1px}
+.card-sub{font-size:11px;color:rgba(245,230,200,0.5);margin-top:3px}
+.card-arrow{color:#d4a017;font-size:16px;flex-shrink:0;transition:transform 0.25s}
+.card.open .card-arrow{transform:rotate(180deg)}
+.card-body{display:none;padding:0 16px 14px;border-top:1px solid rgba(212,160,23,0.15)}
+.card.open .card-body{display:block}
+
+/* ── 知识点列表 ── */
+.kp{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(245,230,200,0.06);align-items:flex-start;font-size:13px;line-height:1.8;color:rgba(245,230,200,0.88)}
+.kp:last-child{border-bottom:none}
+.kp-icon{font-size:15px;flex-shrink:0;margin-top:2px}
+.kp strong{color:#fde68a}
+.kp .red{color:#e74c3c}
+.kp .gold{color:#d4a017}
+.kp .jade{color:#2ecc71}
+.kp .sky{color:#5dade2}
+
+/* ── 标签 ── */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid;user-select:none}
+.tag-red{background:rgba(192,57,43,0.2);border-color:rgba(192,57,43,0.5);color:#e74c3c}
+.tag-gold{background:rgba(212,160,23,0.15);border-color:rgba(212,160,23,0.4);color:#d4a017}
+.tag-jade{background:rgba(46,204,113,0.12);border-color:rgba(46,204,113,0.35);color:#2ecc71}
+.tag-sky{background:rgba(93,173,226,0.12);border-color:rgba(93,173,226,0.35);color:#5dade2}
+
+/* ── 口诀框 ── */
+.mnemonic{background:rgba(212,160,23,0.1);border:1.5px solid rgba(212,160,23,0.3);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:13px;color:#fde68a;line-height:2;letter-spacing:1px;text-align:center}
+.mnemonic::before{content:'📝 记忆口诀';display:block;font-size:10px;color:rgba(212,160,23,0.7);letter-spacing:2px;margin-bottom:6px}
+
+/* ── 重点提示 ── */
+.tip{background:rgba(231,76,60,0.1);border-left:3px solid #e74c3c;border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px;font-size:12px;color:rgba(245,230,200,0.8);line-height:1.7}
+.tip::before{content:'💡 高考提示 ';color:#e74c3c;font-weight:bold}
+
+/* ── 比较表格 ── */
+.compare{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+.compare th{background:rgba(212,160,23,0.2);color:#fde68a;padding:8px 10px;text-align:center;border:1px solid rgba(212,160,23,0.2)}
+.compare td{padding:8px 10px;border:1px solid rgba(245,230,200,0.1);color:rgba(245,230,200,0.8);text-align:center;line-height:1.6}
+.compare tr:nth-child(even) td{background:rgba(255,255,255,0.03)}
+
+/* ── 时间轴 ── */
+.timeline{position:relative;padding-left:28px;margin-top:8px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#e74c3c,#d4a017,#2ecc71)}
+.tl-item{position:relative;margin-bottom:14px;font-size:13px;line-height:1.7;color:rgba(245,230,200,0.85)}
+.tl-item::before{content:attr(data-icon);position:absolute;left:-26px;top:0;font-size:14px}
+.tl-year{font-size:11px;color:#d4a017;font-weight:bold;margin-bottom:2px}
+
+/* ── 测验 ── */
+.quiz-wrap{padding:4px 0}
+.quiz-progress{display:flex;gap:6px;margin-bottom:16px;justify-content:center;flex-wrap:wrap}
+.qp-dot{width:12px;height:12px;border-radius:50%;background:rgba(212,160,23,0.2);border:1.5px solid rgba(212,160,23,0.4);transition:all 0.3s}
+.qp-dot.done{background:#2ecc71;border-color:#2ecc71}
+.qp-dot.wrong{background:#e74c3c;border-color:#e74c3c}
+.qp-dot.cur{background:#d4a017;border-color:#d4a017}
+
+.q-box{background:#2a1200;border:1.5px solid rgba(212,160,23,0.3);border-radius:12px;padding:16px}
+.q-label{font-size:11px;color:#d4a017;letter-spacing:2px;margin-bottom:8px}
+.q-text{font-size:15px;line-height:1.8;color:#f5e6c8;margin-bottom:16px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{background:#3a1a00;border:2px solid rgba(212,160,23,0.3);border-radius:10px;padding:14px 16px;font-size:14px;color:#f5e6c8;text-align:left;cursor:pointer;font-family:inherit;line-height:1.5;transition:all 0.15s;width:100%;user-select:none}
+.q-opt:hover:not(:disabled):not(.correct):not(.wrong){border-color:rgba(212,160,23,0.6);background:#4a2800;transform:translateY(-1px)}
+.q-opt:active{transform:scale(0.98)}
+.q-opt.correct{background:rgba(46,204,113,0.15);border-color:#2ecc71;color:#2ecc71}
+.q-opt.wrong{background:rgba(231,76,60,0.12);border-color:#e74c3c;color:#e74c3c}
+
+.q-feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.8;display:none}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.3);color:#a8e6c0}
+.q-feedback.no{background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:#f1a7a0}
+
+.q-next{margin-top:14px;width:100%;background:#c0392b;color:#fde68a;border:none;border-radius:10px;padding:15px;font-size:16px;cursor:pointer;font-family:inherit;letter-spacing:2px;display:none;font-weight:bold;transition:background 0.2s}
+.q-next:hover{background:#e74c3c}
+.q-next.show{display:block}
+
+.score-box{text-align:center;padding:20px 0}
+.score-emoji{font-size:64px;margin-bottom:14px}
+.score-title{font-size:22px;font-weight:bold;color:#fde68a;letter-spacing:3px;margin-bottom:8px}
+.score-sub{font-size:14px;color:rgba(245,230,200,0.7);line-height:1.7;margin-bottom:24px}
+.score-restart{background:#d4a017;color:#1a0a00;border:none;border-radius:10px;padding:14px 36px;font-size:16px;cursor:pointer;font-family:inherit;font-weight:bold;letter-spacing:2px;transition:background 0.2s}
+.score-restart:hover{background:#e6b422}
+
+/* ── 人物卡片 ── */
+.char-list{display:flex;flex-direction:column;gap:10px}
+.char-card{background:#2a1200;border:1.5px solid rgba(212,160,23,0.25);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;transition:border-color 0.2s}
+.char-card.open{border-color:rgba(212,160,23,0.45)}
+.char-card:hover{border-color:rgba(212,160,23,0.4)}
+.char-head{display:flex;align-items:center;gap:12px;padding:12px 14px;user-select:none;transition:background 0.15s}
+.char-head:hover{background:rgba(212,160,23,0.05)}
+.char-head:active{background:rgba(212,160,23,0.1)}
+.char-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#fde68a,#d4a017);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;border:2px solid rgba(212,160,23,0.5)}
+.char-info{flex:1}
+.char-name{font-size:17px;font-weight:bold;color:#fde68a;letter-spacing:2px}
+.char-title{font-size:11px;color:rgba(245,230,200,0.55);margin-top:2px}
+.char-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;margin-top:5px;font-weight:bold}
+.char-arrow{color:#d4a017;font-size:14px;flex-shrink:0;transition:transform 0.25s}
+.char-body{display:none;padding:12px 14px;border-top:1px solid rgba(212,160,23,0.15);font-size:13px;line-height:1.85;color:rgba(245,230,200,0.85)}
+.char-card.open .char-body{display:block}
+.char-card.open .char-arrow{transform:rotate(180deg)}
+
+/* ── 欢迎界面 ── */
+.welcome{padding:20px 12px;text-align:center}
+.welcome h2{font-size:20px;color:#fde68a;letter-spacing:3px;margin-bottom:8px}
+.welcome p{font-size:13px;color:rgba(245,230,200,0.7);line-height:1.8;margin-bottom:20px}
+.start-hint{background:rgba(212,160,23,0.1);border:1px solid rgba(212,160,23,0.3);border-radius:10px;padding:14px;font-size:13px;color:rgba(245,230,200,0.8);line-height:1.8}
+
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>中外历史纲要（上）</h1>
+  <p>高中历史 · 人教版 · 互动学习</p>
+</div>
+
+<!-- 单元选择 -->
+<div class="unit-selector">
+  <h2>📚 选择学习单元</h2>
+  <div class="unit-grid">
+    <button class="unit-btn active" onclick="selectUnit(1)">
+      <div class="u-num">第一单元</div>
+      <div class="u-title">先秦时期</div>
+      <div class="u-sub">夏商周·春秋战国</div>
+      <span class="u-icon">🌿</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(2)">
+      <div class="u-num">第二单元</div>
+      <div class="u-title">秦汉大一统</div>
+      <div class="u-sub">秦·西汉·东汉</div>
+      <span class="u-icon">🔥</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(3)">
+      <div class="u-num">第三单元</div>
+      <div class="u-title">三国两晋南北朝</div>
+      <div class="u-sub">分裂与民族融合</div>
+      <span class="u-icon">⚔️</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(4)">
+      <div class="u-num">第四单元</div>
+      <div class="u-title">隋唐盛世</div>
+      <div class="u-sub">统一与繁荣</div>
+      <span class="u-icon">🌸</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(5)">
+      <div class="u-num">第五单元</div>
+      <div class="u-title">宋元时期</div>
+      <div class="u-sub">经济重心南移</div>
+      <span class="u-icon">🌊</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(6)">
+      <div class="u-num">第六单元</div>
+      <div class="u-title">明清时期</div>
+      <div class="u-sub">君主专制顶峰</div>
+      <span class="u-icon">🏮</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(7)">
+      <div class="u-num">第七单元</div>
+      <div class="u-title">晚清·列强侵略</div>
+      <div class="u-sub">鸦片战争起</div>
+      <span class="u-icon">💥</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(8)">
+      <div class="u-num">第八单元</div>
+      <div class="u-title">近代探索救亡</div>
+      <div class="u-sub">洋务·维新·革命</div>
+      <span class="u-icon">⚡</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(9)">
+      <div class="u-num">第九单元</div>
+      <div class="u-title">中华民国时期</div>
+      <div class="u-sub">五四·北伐·抗战</div>
+      <span class="u-icon">🚩</span>
+    </button>
+    <button class="unit-btn" onclick="selectUnit(10)">
+      <div class="u-num">第十单元</div>
+      <div class="u-title">中华人民共和国</div>
+      <div class="u-sub">建国·改革·腾飞</div>
+      <span class="u-icon">🌟</span>
+    </button>
+  </div>
+</div>
+
+<!-- 功能标签 -->
+<div class="tab-bar">
+  <div class="tab active" onclick="switchTab('knowledge')">📖 知识点</div>
+  <div class="tab" onclick="switchTab('chars')">🧙 人物</div>
+  <div class="tab" onclick="switchTab('quiz')">⚔️ 测验</div>
+</div>
+
+<!-- 知识点内容 -->
+<div id="tab-knowledge" class="content active"></div>
+<!-- 人物内容 -->
+<div id="tab-chars" class="content"></div>
+<!-- 测验内容 -->
+<div id="tab-quiz" class="content"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  数据库
+// ══════════════════════════════════════════
+const UNITS = {
+
+// ─────────────────────────────────
+1: {
+  knowledge: [
+    {
+      title:"夏·商·西周", sub:"约前2070年—前771年",
+      tags:[["世袭制","red"],["分封制","gold"],["宗法制","jade"],["井田制","sky"]],
+      points:[
+        ["🌿","<strong>夏朝</strong>（约前2070年）：中国第一个王朝，禹建立。<span class='gold'>世袭制</span>取代禅让制，家天下开始。"],
+        ["🐉","<strong>商朝</strong>：甲骨文出现，青铜器鼎盛，神权与王权结合，盘庚迁殷。"],
+        ["🏛️","<strong>西周</strong>：<span class='gold'>分封制</span>——周王分封诸侯，等级：周王→诸侯→卿大夫→士→庶人。"],
+        ["👨‍👩‍👦","<strong>宗法制</strong>：以血缘为纽带，<span class='red'>嫡长子继承</span>为核心，大宗管小宗，维护秩序。"],
+        ["⚖️","分封制与宗法制<span class='red'>互为表里</span>，礼乐制度是其外在表现。"],
+      ],
+      mnemonic:"夏启世袭开家天，商朝甲骨神权显\n西周分封宗法严，礼乐制度定秩序",
+      tip:"分封制与郡县制的区别是高频考点！分封：世袭有自主权；郡县：任命无世袭。"
+    },
+    {
+      title:"春秋·战国", sub:"前770年—前221年",
+      tags:[["百家争鸣","gold"],["铁器牛耕","jade"],["商鞅变法","red"],["兼并战争","sky"]],
+      points:[
+        ["⚔️","<strong>政治</strong>：周王室衰微，<span class='red'>春秋五霸</span>（齐桓公等）→<span class='red'>战国七雄</span>（齐楚燕韩赵魏秦）。"],
+        ["🌾","<strong>经济</strong>：<span class='gold'>铁器和牛耕</span>推广→生产力大增→井田制瓦解→土地私有制出现。"],
+        ["📚","<strong>百家争鸣</strong>：儒家（仁礼）、道家（无为）、法家（法治）、墨家（兼爱非攻）。"],
+        ["⚖️","<strong>商鞅变法</strong>（前356年）：废井田、奖军功、推郡县，<span class='red'>秦国因此最强</span>，为统一奠基。"],
+        ["💡","各诸侯国变法：魏国李悝、楚国吴起、韩国申不害——战国时代的改革浪潮。"],
+      ],
+      mnemonic:"铁器牛耕生产强，井田瓦解私田忙\n百家争鸣思想放，商鞅变法秦称王",
+      tip:"百家争鸣的根本原因是生产力发展、社会大变革，是中国思想史上的黄金时代！"
+    },
+    {
+      title:"先秦文化成就", sub:"文字·思想·科技",
+      tags:[["甲骨文","gold"],["青铜器","jade"],["诸子百家","red"]],
+      points:[
+        ["✍️","<strong>文字</strong>：甲骨文是中国<span class='red'>最早成熟的文字</span>，刻于龟甲兽骨。金文（钟鼎文）刻于青铜器。"],
+        ["🥉","<strong>青铜器</strong>：商周时代高度发达，代表：后母戊鼎（世界最大）、四羊方尊。"],
+        ["📖","<strong>儒家</strong>：孔子（仁·礼·因材施教）→孟子（仁政·民贵君轻）→荀子（礼法并用）。"],
+        ["🍃","<strong>道家</strong>：老子（道法自然·无为而治）→庄子（逍遥·相对主义）。"],
+        ["⚖️","<strong>法家</strong>：韩非子（法·术·势结合，主张君主专制）。"],
+        ["📐","<strong>科技</strong>：都江堰（李冰父子，前256年）至今仍使用，世界水利史奇迹！"],
+      ],
+      tip:"孔子的核心思想：仁（爱人）、礼（克己复礼）、教育（有教无类、因材施教）。高考必考！"
+    }
+  ],
+  chars: [
+    {e:"🧙",n:"孔子",t:"儒家创始人·春秋（前551—前479年）",
+     badge:"儒家",bc:"#2ecc71",
+     body:"名丘，字仲尼，鲁国人。核心思想：<br>• <b>仁</b>：爱人，己所不欲，勿施于人<br>• <b>礼</b>：克己复礼，恢复周礼<br>• <b>教育</b>：有教无类、因材施教，弟子三千，贤者七十二<br>• 整理《诗》《书》《礼》《易》《乐》《春秋》六经<br><br>💡 高考重点：孔子思想的核心是仁，政治上主张为政以德。"},
+    {e:"⚖️",n:"商鞅",t:"法家改革家·战国（约前390—前338年）",
+     badge:"法家",bc:"#e74c3c",
+     body:"卫国人，入秦推行变法（前356年）：<br>• 废井田、开阡陌，承认土地私有<br>• 奖励耕织、奖励军功（二十等爵制）<br>• 推行县制，加强中央集权<br>• 统一度量衡<br><br>结果：秦国国力大增，为统一奠基。<br>悲剧：变法成功后，商鞅被车裂而死，但法未废。<br>💡 商鞅虽死，秦法未败——制度的力量！"},
+    {e:"🍃",n:"老子",t:"道家创始人·春秋（约前571—前471年）",
+     badge:"道家",bc:"#5dade2",
+     body:"姓李名耳，楚国人，著《道德经》（又称《老子》）。<br>• <b>道</b>：万物本源，道可道，非常道<br>• <b>无为而治</b>：顺应自然，反对过多干预<br>• 朴素辩证法：祸福相依，有无相生<br>• 小国寡民，回归自然<br><br>💡 汉初统治者采用道家无为而治，休养生息→文景之治。"},
+    {e:"📐",n:"孟子",t:"儒家代表·战国（约前372—前289年）",
+     badge:"儒家",bc:"#2ecc71",
+     body:"名轲，邹国人，被称为亚圣。<br>• <b>仁政</b>：推行仁政，反对苛政<br>• <b>民贵君轻</b>：民为贵，社稷次之，君为轻<br>• <b>性善论</b>：人之初，性本善<br>• 主张得道者多助，失道者寡助<br><br>💡 孟子的民本思想影响深远，但本质仍是维护君主统治。"},
+  ],
+  quiz: [
+    {"q": "中国第一个王朝是哪个？用什么制度取代了禅让制？", "opts": ["商朝·分封制", "夏朝·世袭制", "周朝·宗法制", "秦朝·皇帝制"], "ans": 1, "ok": "夏朝（约前2070年）是中国第一个王朝。禹的儿子启继位，用世袭制取代禅让制，公天下变为家天下。", "no": "是夏朝！启继位时建立世袭制取代禅让制，是中国政治制度的重大转变。"},
+    {"q": "西周分封制和宗法制的关系是什么？", "opts": ["互相对立", "互为表里，相辅相成", "分封制包含宗法制", "宗法制取代分封制"], "ans": 1, "ok": "分封制是政治制度（分封土地），宗法制是血缘制度（嫡长子继承），两者互为表里共同维护西周统治秩序。", "no": "两者互为表里！分封制靠血缘（宗法）来维系，宗法制靠政治（分封）来实现，缺一不可。"},
+    {"q": "西周分封制的等级顺序是什么？", "opts": ["周王→诸侯→卿大夫→士→庶人", "周王→卿大夫→诸侯→士", "诸侯→周王→卿大夫→士", "卿大夫→诸侯→周王→士"], "ans": 0, "ok": "等级：周王→诸侯→卿大夫→士→庶人，层层分封各等级之间有明确的权利和义务关系。", "no": "等级顺序：周王→诸侯→卿大夫→士→庶人。周王是最高统治者。"},
+    {"q": "宗法制的核心是什么？", "opts": ["分封土地", "嫡长子继承", "礼乐制度", "井田制度"], "ans": 1, "ok": "宗法制以血缘为纽带，嫡长子继承为核心，大宗管小宗维护贵族等级秩序。", "no": "核心是嫡长子继承！宗法制以血缘关系为基础，正妻长子继承爵位和主要财产。"},
+    {"q": "商朝文化的代表性成就是什么？", "opts": ["都江堰", "甲骨文和青铜器", "《诗经》", "铁器牛耕"], "ans": 1, "ok": "商朝甲骨文出现（刻于龟甲兽骨），青铜器鼎盛（后母戊鼎是世界最大青铜器），盘庚迁殷后商朝强盛。", "no": "商朝代表性成就是甲骨文和青铜器！甲骨文是中国最早成熟的文字系统。"},
+    {"q": "春秋战国百家争鸣出现的根本原因是什么？", "opts": ["皇帝支持各家学说", "社会大变革，生产力发展", "各诸侯国重视教育", "孔子广收弟子"], "ans": 1, "ok": "根本原因是铁器牛耕→生产力发展→社会经济变革→阶级变动→思想活跃。经济基础决定上层建筑。", "no": "根本原因是生产力发展！铁器和牛耕推动经济和社会变革，催生了思想上的百家争鸣。"},
+    {"q": "商鞅变法中对后世影响最深远的制度是什么？", "opts": ["奖励军功", "废除井田制", "推行县制（郡县制雏形）", "统一度量衡"], "ans": 2, "ok": "县制是郡县制的雏形，加强了中央对地方的控制，被秦朝发展为全国性的郡县制，影响中国两千多年！", "no": "影响最深远的是县制！它是郡县制前身，后来成为中国地方行政制度的核心。"},
+    {"q": "井田制瓦解的根本原因是什么？", "opts": ["商鞅变法废除", "铁器和牛耕的推广使用", "周王室衰微", "诸侯反对"], "ans": 1, "ok": "铁器和牛耕推广→生产力大幅提升→大量私田被开垦→井田制名存实亡→土地私有制出现。", "no": "根本原因是铁器牛耕的推广！生产力发展使私田大量增加，井田制在春秋后期已名存实亡。"},
+    {"q": "孔子思想的核心是什么？", "opts": ["法", "道", "仁", "利"], "ans": 2, "ok": "孔子思想的核心是仁（爱人），己所不欲勿施于人。在此基础上用礼来规范行为以德治国。", "no": "孔子思想的核心是仁！法家核心是法，道家核心是道，儒家核心是仁（爱人）。"},
+    {"q": "从春秋五霸到战国七雄说明了什么趋势？", "opts": ["诸侯势力越来越弱", "兼并战争加剧，由分裂走向统一", "周王室权力恢复", "各国和平发展"], "ans": 1, "ok": "从五霸到七雄，诸侯数量减少兼并加剧，体现了由分裂走向统一的历史趋势，为秦统一六国奠定基础。", "no": "说明兼并战争加剧、由分裂走向统一！春秋众多诸侯到战国只剩七雄，这是统一的前奏。"},
+    {"q": "儒道法三家在治国理念上的核心区别？", "opts": ["儒法治道无为法仁政", "儒：仁礼德治；道：无为而治；法：法治集权", "儒无为道法治法仁政", "三家理念基本相同"], "ans": 1, "ok": "儒家主张以德治国（仁礼），道家主张无为而治（顺应自然），法家主张以法治国（法术势）。三家代表不同政治哲学。", "no": "儒：仁礼德治；道：无为而治；法：法治集权。这是三大思想流派的根本区别。"},
+    {"q": "墨家的核心主张是什么？", "opts": ["仁礼治国", "无为而治", "兼爱非攻尚贤节用", "法治集权"], "ans": 2, "ok": "墨家（墨子）主张兼爱（不分亲疏的爱）、非攻（反对战争）、尚贤（选贤任能）、节用（节约俭朴），代表平民阶层利益。", "no": "墨家核心主张是兼爱非攻尚贤节用！墨子代表平民阶层反对贵族奢侈和战争。"},
+    {"q": "韩非子是哪个学派的集大成者？", "opts": ["儒家", "道家", "法家", "墨家"], "ans": 2, "ok": "韩非子是法家集大成者，将商鞅的法治、申不害的权术、慎到的权势三者结合，主张建立君主专制中央集权国家。", "no": "韩非子是法家集大成者！他综合了法（商鞅）、术（申不害）、势（慎到）形成完整法家理论。"},
+    {"q": "都江堰是谁修建的？", "opts": ["大禹", "李冰父子（前256年）", "秦始皇", "郑国"], "ans": 1, "ok": "都江堰是秦国蜀守李冰父子于前256年修建，世界水利史上唯一至今仍在使用的古代水利工程，体现先秦科技水平。", "no": "都江堰是李冰父子修建的！前256年至今2200多年仍在使用，是世界水利史上的奇迹。"},
+    {"q": "荀子与孟子的最大思想分歧是什么？", "opts": ["治国方式不同", "人性论：孟子主性善，荀子主性恶", "对孔子态度不同", "对法家态度不同"], "ans": 1, "ok": "孟子主张性善论（人之初性本善），荀子主张性恶论（人之性恶其善者伪也）。由此导致教育方法和政治主张差异。", "no": "最大分歧是人性论！孟子主性善重教化，荀子主性恶重礼法约束。荀子是儒家但吸收法家思想。"},
+    {"q": "甲骨文有什么历史意义？", "opts": ["只证明商朝存在", "中国最早成熟文字，为研究商朝提供直接证据", "证明夏朝存在", "证明西周存在"], "ans": 1, "ok": "甲骨文是中国最早成熟文字系统，刻于龟甲兽骨，记录商朝政治经济祭祀等信息，是研究商朝第一手史料。", "no": "甲骨文是中国最早成熟文字！直接记录商朝祭祀战争农业等信息，是最可靠的第一手史料。"},
+    {"q": "分封制和郡县制的本质区别是什么？", "opts": ["名称不同", "分封制：世袭有自主权；郡县制：皇帝任免无世袭", "分封制优于郡县制", "郡县制出现更早"], "ans": 1, "ok": "分封制下诸侯世袭有封地和自主权；郡县制下官员由中央任免无世袭权，地方直接受中央控制。高频考点！", "no": "本质区别：分封制世袭有自主权（可割据）；郡县制中央任免无世袭（无法割据）。"},
+    {"q": "战国各国变法的共同目标是什么？", "opts": ["恢复周礼", "富国强兵，在兼并战争中生存取胜", "推行儒家思想", "恢复分封制"], "ans": 1, "ok": "战国各国变法（魏李悝楚吴起秦商鞅等）的共同目标是富国强兵，增强实力在兼并战争中生存和胜出。", "no": "共同目标是富国强兵！不变法=灭亡变法=生存。商鞅变法最成功秦国因此最强。"},
+    {"q": "世袭制取代禅让制标志着什么？", "opts": ["中国进入封建社会", "公天下变为家天下，王位继承制度根本改变", "生产力倒退", "夏朝灭亡"], "ans": 1, "ok": "禹传子启世袭制取代禅让制，标志中国由公天下（禅让选贤）变为家天下（父子相传），王位在一个家族内传承。", "no": "标志公天下变为家天下！禅让制选贤能继位，世袭制父子相传。这一转变发生在大禹→启的时代。"},
+    {"q": "老子朴素辩证法的核心思想是什么？", "opts": ["人定胜天", "祸福相依有无相生", "天行有常", "制天命而用之"], "ans": 1, "ok": "老子认为祸福相依有无相生，事物都有对立面且可相互转化。祸兮福所倚福兮祸所伏是中国古代朴素辩证法的重要体现。", "no": "老子朴素辩证法：祸福相依有无相生！对立面相互依存相互转化，是东方哲学的重要智慧。"}
+  ]
+},
+
+// ─────────────────────────────────
+2: {
+  knowledge: [
+    {
+      title:"秦朝的建立与制度", sub:"前221年—前206年",
+      tags:[["皇帝制","red"],["郡县制","gold"],["三公九卿","jade"],["统一措施","sky"]],
+      points:[
+        ["🐉","<strong>统一</strong>（前221年）：嬴政灭六国，建立中国历史上第一个<span class='red'>统一的多民族封建国家</span>。"],
+        ["👑","<strong>皇帝制度</strong>：自称始皇帝，皇权至上，皇位世袭，朕诏玺为皇帝专用。"],
+        ["🏛️","<strong>三公九卿</strong>：丞相（行政）、太尉（军事）、御史大夫（监察），分工合作，对皇帝负责。"],
+        ["🗺️","<strong>郡县制</strong>：全国设36郡，郡下设县，官员由皇帝任免，<span class='red'>彻底取代分封制</span>！"],
+        ["✏️","<strong>统一措施</strong>：书同文（小篆）、车同轨、统一度量衡、统一货币（圆形方孔半两钱）。"],
+        ["🧱","<strong>统一岭南</strong>：修灵渠，征南越，扩大了统一多民族国家版图。"],
+      ],
+      mnemonic:"始皇帝制皇权尊，三公九卿辅中央\n郡县替代分封制，书同文字度量衡",
+      tip:"皇帝制度的三大特点：皇权至上、皇位世袭、皇帝独尊。郡县制是中央集权的核心，高频考点！"
+    },
+    {
+      title:"秦朝的灭亡", sub:"前209年—前206年",
+      tags:[["暴政","red"],["农民起义","gold"],["楚汉之争","jade"]],
+      points:[
+        ["💥","<strong>灭亡原因</strong>：暴政——繁重徭役（修长城、阿房宫、骊山陵）、严苛法律、沉重赋税。"],
+        ["🔥","<strong>陈胜吴广起义</strong>（前209年）：中国历史上第一次大规模农民起义，王侯将相宁有种乎！"],
+        ["⚔️","<strong>楚汉之争</strong>（前206—前202年）：刘邦（汉）vs 项羽（楚），最终刘邦获胜，建立西汉。"],
+      ],
+      tip:"秦朝速亡的教训：暴政失民心。汉初统治者吸取教训，采用道家无为而治，轻徭薄赋。"
+    },
+    {
+      title:"西汉的建立与发展", sub:"前202年—公元8年",
+      tags:[["文景之治","jade"],["推恩令","gold"],["罢黜百家","red"],["丝绸之路","sky"]],
+      points:[
+        ["🕊️","<strong>汉初休养生息</strong>：采用道家无为而治，减税免役，经济恢复，史称<span class='jade'>文景之治</span>。"],
+        ["⚡","<strong>汉武帝（前141—前87年）</strong>——西汉最鼎盛时期："],
+        ["📜","① <span class='gold'>推恩令</span>：诸侯王的封地分给所有儿子，诸侯国越分越小，解决王国威胁。"],
+        ["📚","② <span class='red'>罢黜百家，独尊儒术</span>（董仲舒建议）：儒学成为官方正统，设太学。"],
+        ["💰","③ <span class='sky'>盐铁官营</span>：国家垄断盐铁生产销售，增强中央财政，统一货币（五铢钱）。"],
+        ["🗡️","④ <span class='gold'>北击匈奴</span>：派卫青、霍去病三次出击，解除北方边患。"],
+        ["🐪","⑤ <span class='jade'>丝绸之路</span>：张骞两次出使西域，长安→河西走廊→中亚→西亚→欧洲。"],
+      ],
+      mnemonic:"文景无为民休息，武帝推恩削诸侯\n罢黜百家儒独尊，张骞西域路丝绸",
+      tip:"汉武帝是西汉最重要的皇帝，他的五大措施（推恩令、独尊儒术、盐铁官营、北击匈奴、丝绸之路）是必考内容！"
+    },
+    {
+      title:"东汉的兴衰", sub:"公元25年—220年",
+      tags:[["光武中兴","jade"],["外戚宦官","red"],["黄巾起义","gold"]],
+      points:[
+        ["🌟","<strong>光武中兴</strong>：刘秀重建汉朝（东汉），定都洛阳，释放奴婢，减税，整顿吏治。"],
+        ["⚠️","<strong>东汉衰落</strong>：外戚与宦官<span class='red'>交替专权</span>，豪强地主兼并土地，阶级矛盾激化。"],
+        ["💥","<strong>黄巾起义</strong>（184年）：张角以太平道组织，口号苍天已死，黄天当立，虽败，但动摇东汉根基。"],
+        ["📖","<strong>汉代文化</strong>：造纸术（蔡伦改进）、《史记》（司马迁）、《汉书》、数学《九章算术》。"],
+      ],
+      mnemonic:"光武中兴重建汉，外戚宦官轮流专\n豪强兼并土地乱，黄巾一起汉朝散",
+      tip:"蔡伦改进造纸术（105年），是中国古代四大发明之一，极大促进了文化传播！"
+    }
+  ],
+  chars: [
+    {e:"🐉",n:"秦始皇",t:"嬴政·中国第一位皇帝（前259—前210年）",
+     badge:"千古一帝",bc:"#e74c3c",
+     body:"13岁继位，22岁亲政，39岁统一六国。<br>主要功绩：<br>• 建立皇帝制度，确立专制主义中央集权<br>• 推行郡县制，统一文字、货币、度量衡<br>• 北击匈奴修长城，南征百越修灵渠<br>• 焚书坑儒（加强思想控制）<br><br>悲剧：穷兵黩武，暴政导致秦朝仅15年而亡。<br>💡 评价：功过皆有，统一是历史进步，暴政是历史倒退。"},
+    {e:"⚡",n:"汉武帝",t:"刘彻·西汉第七位皇帝（前156—前87年）",
+     badge:"文治武功",bc:"#d4a017",
+     body:"在位54年，汉朝最鼎盛时期。<br>• <b>政治</b>：推恩令削藩，设刺史监察地方，加强中央集权<br>• <b>思想</b>：罢黜百家，独尊儒术，设太学<br>• <b>经济</b>：盐铁官营，统一货币（五铢钱）<br>• <b>军事</b>：派卫青、霍去病北击匈奴<br>• <b>外交</b>：张骞出使西域，开辟丝绸之路<br><br>💡 汉武帝是中央集权进一步强化的关键人物，也是儒学正统化的推动者。"},
+    {e:"🕊️",n:"张骞",t:"外交家·西汉（？—前114年）",
+     badge:"丝路先驱",bc:"#5dade2",
+     body:"汉武帝时期出使西域：<br>• 前138年：第一次出使，历经13年，联络大月氏抗匈奴<br>• 前119年：第二次出使，联络乌孙等国<br>• 开辟了中原与西域的联系，<b>凿空西域</b><br>• 丝绸之路：长安→河西走廊→西域→中亚→西亚→欧洲<br>  传出：丝绸、茶叶、瓷器、造纸术<br>  传入：葡萄、胡萝卜、佛教、音乐舞蹈<br><br>💡 张骞出使西域的意义：促进东西方经济文化交流，扩大了汉朝的影响力。"},
+    {e:"📜",n:"司马迁",t:"史学家·西汉（约前145—约前90年）",
+     badge:"史圣",bc:"#2ecc71",
+     body:"中国伟大的史学家、文学家。<br>主要成就：<br>• 著《史记》——中国第一部<b>纪传体通史</b><br>• 记载了从黄帝到汉武帝约3000年历史<br>• 共130篇，包括本纪、世家、列传等<br>• 被鲁迅誉为史家之绝唱，无韵之离骚<br><br>人生遭遇：因为李陵辩护，受宫刑，含辱完成《史记》。<br>💡 《史记》是纪传体史书的开山之作，影响后世正史写作两千年。"},
+  ],
+  quiz: [
+    {"q": "秦始皇建立的皇帝制度有哪些核心特点？", "opts": ["民主选举分权制衡", "皇权至上、皇位世袭、皇帝独尊", "丞相辅政贵族参与", "诸侯分权地方自治"], "ans": 1, "ok": "皇帝制度三大特点：皇权至上（最高权力）、皇位世袭（代代相传）、皇帝独尊（朕诏玺皇帝专用）。", "no": "皇帝制度核心：皇权至上、皇位世袭、皇帝独尊。这是君主专制的典型特征。"},
+    {"q": "秦朝推行郡县制最大的历史意义是什么？", "opts": ["让贵族都能做官", "加强中央集权，有效防止地方割据", "扩大地方自主权", "增加国家财政收入"], "ans": 1, "ok": "郡县官员由中央任免不能世袭，彻底改变分封制下地方割据局面，大大加强中央集权。是秦朝最重要的政治遗产！", "no": "郡县制最大意义：加强中央集权！官员由皇帝直接任命，地方无自主权从根本上防止割据分裂。"},
+    {"q": "秦朝三公分别负责什么？", "opts": ["丞相行政、太尉军事、御史大夫监察", "丞相军事、太尉行政、御史大夫财政", "丞相监察、太尉行政、御史大夫军事", "丞相财政、太尉监察、御史大夫行政"], "ans": 0, "ok": "丞相掌行政、太尉掌军事、御史大夫掌监察，三者分工合作相互制衡但都对皇帝负责。", "no": "三公：丞相（行政）、太尉（军事）、御史大夫（监察）！三者分工明确最终权力集中于皇帝。"},
+    {"q": "秦始皇统一文字货币度量衡的深远意义？", "opts": ["方便商业贸易", "有利于统一多民族国家的巩固和发展", "减少造假", "让老百姓更方便"], "ans": 1, "ok": "统一文字（小篆）、货币（半两钱）、度量衡、车轨等，从经济文化层面巩固了统一多民族国家，为后世大一统提供模板。", "no": "最深远意义：有利于统一多民族国家巩固和发展！统一标准消除地域差异加强全国经济文化联系。"},
+    {"q": "秦朝速亡的根本原因是什么？", "opts": ["秦始皇死得太早", "暴政导致社会矛盾激化", "六国旧贵族复辟", "军队战斗力不强"], "ans": 1, "ok": "秦朝暴政（繁重徭役修长城阿房宫骊山陵、严苛法律、沉重赋税）使社会矛盾激化，陈胜吴广起义引发连锁反应，秦仅15年而亡。", "no": "根本原因是暴政失民心！修长城阿房宫骊山陵赋税徭役沉重，法律严酷人民无法忍受。"},
+    {"q": "陈胜吴广起义的历史地位是什么？", "opts": ["第一次成功的农民起义", "中国历史上第一次大规模农民起义", "推翻了秦朝", "建立了新王朝"], "ans": 1, "ok": "陈胜吴广起义（前209年）是第一次大规模农民起义，王侯将相宁有种乎口号激励后人，虽败但动摇秦朝统治。", "no": "是第一次大规模农民起义！口号王侯将相宁有种乎，虽然最终失败但首义之功影响深远。"},
+    {"q": "汉武帝推恩令的巧妙之处在哪里？", "opts": ["直接削减诸侯封地", "让诸侯所有儿子都能继承封地，诸侯国自然越分越小", "用武力消灭诸侯", "提高诸侯待遇"], "ans": 1, "ok": "推恩令高明：不用武力让诸侯王把封地分给所有儿子，每代越分越小，诸侯再也无力对抗中央，一举解决百年难题！", "no": "推恩令巧妙：让诸侯自己分家！每代分封封地越来越小，诸侯无法抗拒（表面是恩典），是高超的政治智慧。"},
+    {"q": "汉武帝罢黜百家独尊儒术的实质目的是什么？", "opts": ["推广教育", "用儒学统一思想维护中央集权和皇权统治", "消灭其他学派", "让儒生垄断做官机会"], "ans": 1, "ok": "实质是用儒学统一思想为中央集权服务。儒学中君权神授、三纲五常等为皇权提供合法性依据。", "no": "实质是：用统一思想（儒学）维护政治上的中央集权和皇权统治！这是思想与政治的结合。"},
+    {"q": "丝绸之路中国向西方传出了什么？", "opts": ["葡萄胡萝卜佛教", "丝绸茶叶瓷器造纸术", "玻璃器皿黄金", "香料象牙"], "ans": 1, "ok": "中国传出：丝绸茶叶瓷器造纸术等；西方传入：葡萄胡萝卜佛教音乐舞蹈等。", "no": "中国传出：丝绸茶叶瓷器造纸术。葡萄胡萝卜佛教是从西方传入中国的。"},
+    {"q": "汉初实行无为而治的原因是什么？", "opts": ["汉初统治者信奉道家", "秦末战乱后经济凋敝需要休养生息", "汉武帝的个人偏好", "受法家思想影响"], "ans": 1, "ok": "秦末战乱+楚汉之争导致人口锐减经济凋敝。汉初统治者吸取秦亡教训采用道家无为而治（轻徭薄赋与民休息）开创文景之治。", "no": "原因是秦末战乱后经济凋敝！总结秦亡教训采用道家无为而治休养生息恢复经济。"},
+    {"q": "汉武帝对匈奴战争的历史意义？", "opts": ["彻底消灭匈奴", "解除匈奴威胁保障北方安全为丝路开辟创造条件", "没有取得成果", "导致汉朝国力衰退"], "ans": 1, "ok": "卫青霍去病三次大规模出击解除北方边患；同时为张骞出使西域和丝绸之路开辟创造安全条件。", "no": "意义：解除匈奴威胁为丝绸之路开辟创造条件！卫青霍去病三次出击大败匈奴。"},
+    {"q": "董仲舒对儒学改造主要体现在哪里？", "opts": ["完全废除儒学", "将儒学与阴阳五行结合提出天人感应君权神授", "恢复先秦儒学原貌", "改为法家学说"], "ans": 1, "ok": "董仲舒吸收阴阳五行提出天人感应（天意通过灾异表达）、君权神授（皇权来自天）、三纲五常，使儒学成为维护皇权工具。", "no": "主要体现在天人感应君权神授！董仲舒将儒学神学化为皇权提供天命依据。"},
+    {"q": "光武中兴是指什么？", "opts": ["汉武帝时期繁荣", "刘秀重建东汉后恢复经济整顿吏治的治世", "西汉初年恢复时期", "三国时期经济发展"], "ans": 1, "ok": "刘秀（光武帝）建立东汉后定都洛阳释放奴婢减轻赋税整顿吏治，经济恢复社会稳定史称光武中兴。", "no": "光武中兴是刘秀重建东汉后的治世！释放奴婢减税整顿吏治是东汉初年的恢复时期。"},
+    {"q": "东汉中后期最突出的政治问题是什么？", "opts": ["地方分裂", "外戚与宦官交替专权", "农民起义频繁", "少数民族入侵"], "ans": 1, "ok": "东汉中后期外戚和宦官交替专权，皇帝年幼时外戚掌权，皇帝长大后靠宦官夺权→宦官专权→下一轮循环，政治黑暗。", "no": "最突出问题：外戚与宦官交替专权！这是东汉政治顽疾贯穿中后期。"},
+    {"q": "造纸术是谁何时改进的？", "opts": ["张衡·东汉", "蔡伦·东汉（公元105年）", "毕昇·北宋", "司马迁·西汉"], "ans": 1, "ok": "蔡伦于105年（东汉）改进造纸术用树皮麻头破布旧渔网为原料，成本低质量好大大促进文化传播。", "no": "蔡伦于105年（东汉）改进造纸术！此前有纸的雏形，蔡伦改良工艺使之可批量生产，四大发明之一。"},
+    {"q": "《史记》是什么性质的史书？", "opts": ["编年体通史", "纪传体通史", "断代史", "国别史"], "ans": 1, "ok": "《史记》是司马迁所著中国第一部纪传体通史，记载黄帝到汉武帝约3000年历史共130篇。鲁迅赞为史家之绝唱无韵之离骚。", "no": "《史记》是纪传体通史！以人物为中心写历史（本纪世家列传），开创中国正史写作模式。"},
+    {"q": "黄巾起义口号和意义是什么？", "opts": ["王侯将相宁有种乎", "苍天已死黄天当立·东汉末年大起义动摇东汉根基", "均田免粮", "驱除鞑虏"], "ans": 1, "ok": "张角以太平道组织黄巾起义（184年）口号苍天已死黄天当立，虽被镇压但严重动摇东汉统治根基。", "no": "口号是苍天已死黄天当立！黄巾起义是东汉末年最大农民起义，使东汉名存实亡。"},
+    {"q": "楚汉之争刘邦获胜的主要原因？", "opts": ["兵力更强", "善于用人（萧何张良韩信）争取民心战略得当", "地理位置优越", "运气好"], "ans": 1, "ok": "刘邦善于用人（萧何后勤张良谋略韩信统兵），约法三章争取民心战略灵活；项羽刚愎自用不善用人。", "no": "刘邦获胜靠善于用人和争取民心！萧何张良韩信团队是胜利关键；约法三章赢得百姓支持。"},
+    {"q": "汉武帝设太学的目的是什么？", "opts": ["培养军事人才", "培养儒家经学人才为选拔官员打基础", "研究科学技术", "培养外交人才"], "ans": 1, "ok": "汉武帝设太学以儒家五经为教材培养儒学人才作为官员储备。太学是古代最高学府推动儒学官方化和教育制度化。", "no": "目的是培养儒家经学人才！太学以五经为教材培养通晓儒学的官员后备力量。"},
+    {"q": "秦朝灵渠连接了哪两大水系？", "opts": ["黄河和长江", "长江和珠江", "黄河和淮河", "长江和淮河"], "ans": 1, "ok": "灵渠连接长江水系湘江和珠江水系漓江，为秦朝统一岭南提供交通保障，是世界最早人工运河之一。", "no": "灵渠连接长江水系（湘江）和珠江水系（漓江）！位于今广西是秦朝统一岭南重要工程。"}
+  ]
+},
+
+// ─────────────────────────────────
+3: {
+  knowledge: [
+    {
+      title:"三国鼎立", sub:"220年—280年",
+      tags:[["魏蜀吴","red"],["官渡之战","gold"],["赤壁之战","jade"]],
+      points:[
+        ["⚔️","<strong>三国形成</strong>：220年曹丕称帝建魏→221年刘备建汉（蜀）→222年孙权建吴。"],
+        ["🗡️","<strong>官渡之战</strong>（200年）：曹操以少胜多，击败袁绍，统一北方。"],
+        ["🔥","<strong>赤壁之战</strong>（208年）：孙刘联军火攻曹军，奠定三国鼎立格局。"],
+        ["📈","<strong>江南开发</strong>：孙吴政权推动江南地区经济开发，为后来经济重心南移打下基础。"],
+        ["🏛️","<strong>280年</strong>：西晋灭吴，短暂统一。"],
+      ],
+      mnemonic:"官渡曹操统北方，赤壁之战分三方\n魏蜀吴国各称王，三国归晋又一章",
+      tip:"赤壁之战是奠定三国鼎立的关键战役！官渡之战、赤壁之战、淝水之战是古代三大以少胜多的战役。"
+    },
+    {
+      title:"西晋·东晋·十六国", sub:"265年—420年",
+      tags:[["八王之乱","red"],["五胡乱华","gold"],["衣冠南渡","jade"]],
+      points:[
+        ["👑","<strong>西晋</strong>（265—316年）：司马炎建立，灭吴统一，但短命而亡。"],
+        ["💥","<strong>八王之乱</strong>：西晋皇族内战，国力大损，为少数民族入侵创造条件。"],
+        ["🏃","<strong>五胡乱华·衣冠南渡</strong>：匈奴等少数民族入主中原，北方汉族大量南迁，带来先进技术，促进江南开发。"],
+        ["🏛️","<strong>东晋</strong>（317—420年）：司马睿在建康（南京）重建，史称东晋。"],
+        ["⚔️","<strong>淝水之战</strong>（383年）：东晋以少胜多，击败前秦，北方再次分裂成十六国。"],
+      ],
+      tip:"北方人口南迁，带来了劳动力和生产技术，极大促进了江南地区的开发，是经济重心南移的重要一步！"
+    },
+    {
+      title:"南北朝与民族融合", sub:"420年—589年",
+      tags:[["南朝","jade"],["北朝","red"],["孝文帝改革","gold"],["民族融合","sky"]],
+      points:[
+        ["🌊","<strong>南朝</strong>：宋→齐→梁→陈，都城建康（南京），江南经济持续发展。"],
+        ["🏔️","<strong>北朝</strong>：北魏→东魏/西魏→北齐/北周，鲜卑族统治北方。"],
+        ["⭐","<strong>北魏孝文帝改革</strong>（485年起）：<span class='red'>汉化政策</span>——穿汉服、说汉语、改汉姓、与汉族通婚，迁都洛阳。"],
+        ["🤝","<strong>民族融合</strong>：汉族与少数民族相互学习，为隋唐大一统奠定基础。"],
+        ["📖","<strong>文化成就</strong>：书法（王羲之《兰亭集序》）、数学（祖冲之圆周率）、农学（贾思勰《齐民要术》）。"],
+      ],
+      mnemonic:"北魏孝文学汉化，穿汉服来说汉话\n改汉姓来迁洛阳，民族融合促大化",
+      tip:"孝文帝改革是民族融合的典范！他的汉化政策加速了鲜卑族与汉族的融合，为隋唐统一奠定基础。"
+    }
+  ],
+  chars: [
+    {e:"⚔️",n:"曹操",t:"政治家·军事家·东汉末年（155—220年）",
+     badge:"乱世枭雄",bc:"#e74c3c",
+     body:"字孟德，沛国谯县人。<br>• 挟天子以令诸侯，统一北方<br>• 官渡之战以少胜多，击败袁绍<br>• 赤壁之战失败，三国鼎立局面形成<br>• 推行屯田制，恢复北方经济<br>• 能征善战，也是著名诗人（对酒当歌，人生几何）<br><br>💡 曹操未称帝，其子曹丕建立魏国。评价：功过参半，但统一北方贡献巨大。"},
+    {e:"🌟",n:"北魏孝文帝",t:"北魏皇帝·拓跋宏（467—499年）",
+     badge:"改革先驱",bc:"#d4a017",
+     body:"鲜卑族皇帝，推行大规模汉化改革：<br>• <b>迁都</b>：从平城迁到洛阳（493年）<br>• <b>改汉姓</b>：拓跋→元，独孤→刘等<br>• <b>穿汉服、说汉语</b>：禁止在朝廷说鲜卑语<br>• <b>通婚</b>：鲜卑贵族与汉族士族联姻<br>• <b>均田制</b>：将土地分给无地农民，促进农业发展<br><br>💡 孝文帝改革是民族融合的典范，加速了北方民族大融合，为隋唐盛世奠定基础。"},
+    {e:"📐",n:"祖冲之",t:"数学家·南北朝（429—500年）",
+     badge:"科学巨人",bc:"#2ecc71",
+     body:"南朝数学家、天文学家。<br>主要成就：<br>• 将<b>圆周率</b>精确到小数点后7位（3.1415926~3.1415927），领先世界近千年<br>• 制定《大明历》，精确计算天文数据<br>• 制造指南车、千里船等机械<br><br>💡 祖冲之是中国古代科技的杰出代表，体现了南北朝时期科学的高度发展。"},
+    {e:"✍️",n:"王羲之",t:"书法家·东晋（303—361年）",
+     badge:"书圣",bc:"#5dade2",
+     body:"字逸少，山阴（今绍兴）人，被誉为书圣。<br>• 代表作：《兰亭集序》，被称为天下第一行书<br>• 擅长楷书、行书、草书<br>• 创立了新的书法风格，影响后世千年<br><br>💡 魏晋南北朝时期是中国书法艺术的成熟时期，王羲之是这一时期的最高代表。"},
+  ],
+  quiz: [
+    {"q": "奠定三国鼎立格局的关键战役是哪一场？", "opts": ["官渡之战", "赤壁之战", "淝水之战", "长平之战"], "ans": 1, "ok": "赤壁之战（208年）孙刘联军火攻击败曹操，使曹操无法统一南方，三国鼎立格局就此形成。", "no": "是赤壁之战！官渡之战让曹操统一北方，赤壁之战阻止了曹操统一全国奠定三国格局。"},
+    {"q": "官渡之战的历史意义是什么？", "opts": ["奠定三国鼎立", "曹操以少胜多击败袁绍统一北方", "袁绍统一北方", "刘备统一北方"], "ans": 1, "ok": "200年官渡之战曹操以少胜多击败袁绍，此后统一北方为后来的统一战争积累实力。", "no": "官渡之战意义：曹操以少胜多击败袁绍统一北方！这是曹操统一北方最关键的一战。"},
+    {"q": "北魏孝文帝改革的核心内容是什么？", "opts": ["推行法家思想", "大力汉化（穿汉服说汉语改汉姓迁都洛阳）", "恢复分封制", "奖励农耕抑制商业"], "ans": 1, "ok": "孝文帝汉化政策：迁都洛阳、改汉姓、穿汉服、说汉语、与汉族通婚，是促进民族融合的重要举措。", "no": "孝文帝改革核心是汉化！迁都洛阳穿汉服说汉语改汉姓与汉族通婚加速民族融合。"},
+    {"q": "北方人口大量南迁的主要影响是什么？", "opts": ["导致北方更加繁荣", "带来劳动力和技术促进江南经济开发", "使南方人口减少", "加剧南方战乱"], "ans": 1, "ok": "北方汉族南迁（衣冠南渡）带来大量劳动力和先进生产技术，极大促进江南经济开发，是经济重心南移重要原因。", "no": "北方人口南迁主要影响：促进江南开发！带来劳动力和先进技术为南方经济发展奠定基础。"},
+    {"q": "西晋灭亡的直接原因是什么？", "opts": ["经济崩溃", "八王之乱导致国力空虚少数民族趁机入侵", "天灾频繁", "农民起义"], "ans": 1, "ok": "八王之乱使西晋国力耗尽，匈奴等少数民族借机入侵（五胡乱华），316年西晋灭亡北方进入十六国时期。", "no": "直接原因是八王之乱导致国力空虚！皇族内斗使国力大损，匈奴等少数民族趁机入侵。"},
+    {"q": "淝水之战的结果和意义是什么？", "opts": ["前秦统一全国", "东晋以少胜多大败前秦，北方再次分裂", "双方打成平局", "东晋被前秦消灭"], "ans": 1, "ok": "383年淝水之战东晋以少胜多击败前秦苻坚，前秦迅速瓦解北方再次分裂。以少胜多的经典战役！", "no": "淝水之战：东晋以少胜多打败前秦！苻坚号称投鞭断流但东晋在淝水击败之，北方重新分裂。"},
+    {"q": "祖冲之在哪一领域领先世界近千年？", "opts": ["发明造纸术", "圆周率精确到小数点后7位", "发明指南针", "制造火药"], "ans": 1, "ok": "祖冲之将圆周率精确到3.1415926~3.1415927领先世界近千年，是中国古代数学最高成就之一。", "no": "祖冲之最大成就：圆周率精确到小数点后7位！领先世界近千年。"},
+    {"q": "三国建立的先后顺序是什么？", "opts": ["魏→蜀→吴", "蜀→魏→吴", "魏→吴→蜀", "吴→魏→蜀"], "ans": 0, "ok": "220年曹丕建魏→221年刘备建蜀→222年孙权建吴。注意三个政权的建立年份和先后顺序。", "no": "顺序：魏（220年）→蜀（221年）→吴（222年）。这是高考常见考点。"},
+    {"q": "五胡乱华的五胡不包括哪个？", "opts": ["匈奴", "鲜卑", "契丹", "羯"], "ans": 2, "ok": "五胡乱华的五胡：匈奴、鲜卑、羯、氐、羌。契丹在更晚的唐宋时期才兴起不属于五胡。", "no": "契丹不在五胡之中！五胡是匈奴鲜卑羯氐羌。契丹是晚至唐末五代才兴起的。"},
+    {"q": "王羲之被称为什么？代表作是什么？", "opts": ["诗圣《诗经》", "书圣《兰亭集序》", "画圣《清明上河图》", "史圣《史记》"], "ans": 1, "ok": "王羲之（东晋）被誉为书圣，代表作《兰亭集序》被称为天下第一行书。", "no": "王羲之是书圣！代表作《兰亭集序》天下第一行书。"},
+    {"q": "贾思勰《齐民要术》是什么性质的著作？", "opts": ["医学著作", "数学著作", "中国现存最早完整农书", "文学作品"], "ans": 2, "ok": "贾思勰（北朝）《齐民要术》是中国现存最早最完整的农学著作，总结了北方农业生产的经验和技术。", "no": "《齐民要术》是现存最早完整农书！由北朝贾思勰所著全面总结当时农业生产技术。"},
+    {"q": "南朝更替顺序是什么？", "opts": ["宋→齐→梁→陈", "齐→宋→梁→陈", "梁→陈→宋→齐", "陈→梁→齐→宋"], "ans": 0, "ok": "南朝经历宋（刘裕建）→齐→梁→陈四朝，都定都建康（今南京）共约170年。", "no": "南朝顺序：宋→齐→梁→陈！都城都在建康（南京）。可以用刘宋齐梁陈来记。"},
+    {"q": "北魏孝文帝迁都洛阳的目的？", "opts": ["躲避外敌", "加强对中原控制推进汉化改革", "气候更适宜", "更靠近南方"], "ans": 1, "ok": "493年从平城迁都洛阳，目的是深入中原腹地加强对汉族地区统治，为全面推行汉化改革创造条件。", "no": "目的是加强对中原控制推进汉化！迁都洛阳使鲜卑贵族远离旧势力便于推行汉化改革。"},
+    {"q": "三国中哪一政权推动了江南开发？", "opts": ["魏国", "蜀国", "吴国", "西晋"], "ans": 2, "ok": "孙吴政权大力开发江南发展农业和手工业，为后来经济重心南移打下基础。", "no": "推动江南开发的是吴国（孙权）！吴国占据长江中下游发展农业造船手工业。"},
+    {"q": "八王之乱的性质是什么？", "opts": ["农民起义", "少数民族入侵", "西晋皇族内部争夺皇权的混战", "军阀割据战争"], "ans": 2, "ok": "八王之乱是西晋皇族（司马氏）为争夺皇权的内部混战持续16年极大削弱西晋国力。", "no": "八王之乱是皇族内部争夺皇权的混战！八个司马姓诸侯王混战消耗国力为五胡乱华创造条件。"},
+    {"q": "曹操统一北方后推行什么经济政策？", "opts": ["均田制", "屯田制", "井田制", "一条鞭法"], "ans": 1, "ok": "曹操推行屯田制将无主荒地分配给流民和士兵耕种，既稳定社会秩序又保障军粮供应。", "no": "曹操推行的是屯田制！利用荒地组织军民耕种解决粮食问题。均田制是后来北魏孝文帝的。"},
+    {"q": "三国最终由谁统一？", "opts": ["曹操", "刘备", "司马炎（西晋）", "孙权"], "ans": 2, "ok": "263年魏灭蜀→265年司马炎篡魏建西晋→280年灭吴三国归晋，从220年到280年历时60年。", "no": "三国由司马炎统一！263年魏灭蜀265年司马炎篡魏建西晋280年灭吴统一全国。"},
+    {"q": "北魏均田制的主要内容是什么？", "opts": ["所有土地收归国有", "将国家掌握的无主土地按人口分配", "恢复奴隶制", "大规模发展商业"], "ans": 1, "ok": "均田制将国家掌握的无主荒地按人口分配给农民耕种，农民向国家交税服役。被隋唐继承影响深远。", "no": "均田制是将国有无主土地按人口分配！孝文帝推行均田制使农民有地可耕增加国家税收。"}
+  ]
+},
+
+// ─────────────────────────────────
+4: {
+  knowledge: [
+    {
+      title:"隋朝的统一与灭亡", sub:"581年—618年",
+      tags:[["大运河","gold"],["科举制","red"],["三省六部","jade"]],
+      points:[
+        ["🌊","<strong>隋文帝</strong>（杨坚）：589年统一南北，结束近300年分裂。推行均田制、三省六部制、科举制雏形。"],
+        ["📝","<strong>科举制创立</strong>：隋炀帝设进士科，打破贵族垄断，以考试选拔人才，<span class='red'>影响中国1300年</span>！"],
+        ["🚢","<strong>大运河</strong>：隋炀帝开凿，以洛阳为中心，南起余杭（杭州）北至涿郡（北京），全长2000多公里，促进南北经济交流。"],
+        ["💥","<strong>隋朝灭亡</strong>：炀帝暴政（三征高丽、修运河、造宫殿），农民起义，618年李渊建唐。"],
+      ],
+      mnemonic:"隋朝统一三省六，科举运河功千秋\n炀帝暴政民起义，唐朝取而代之收",
+      tip:"科举制的意义：打破贵族垄断，扩大统治基础，提高官员素质，推动教育发展。高频考点！"
+    },
+    {
+      title:"唐朝的繁荣", sub:"618年—907年",
+      tags:[["贞观之治","jade"],["开元盛世","gold"],["三省六部","red"],["安史之乱","sky"]],
+      points:[
+        ["🌟","<strong>贞观之治</strong>（626—649年）：唐太宗李世民，吸取隋亡教训，轻徭薄赋、广纳谏言（魏征）、完善三省六部制。"],
+        ["👩‍💼","<strong>武则天</strong>：中国历史上唯一的女皇帝，发展科举，重用人才，史称政启开元，治宏贞观。"],
+        ["☀️","<strong>开元盛世</strong>（713—741年）：唐玄宗前期，经济繁荣，唐朝达到全盛，忆昔开元全盛日，小邑犹藏万家室。"],
+        ["💥","<strong>安史之乱</strong>（755—763年）：安禄山、史思明叛乱，唐朝由盛转衰，藩镇割据局面形成。"],
+        ["🏛️","<strong>三省六部制</strong>：中书省（决策）→门下省（审核）→尚书省（执行）→六部（吏户礼兵刑工），<span class='red'>相互制衡，削弱相权</span>。"],
+      ],
+      mnemonic:"贞观之治唐太宗，广纳谏言轻徭赋\n开元盛世李隆基，安史之乱由盛衰",
+      tip:"三省六部制的核心作用：分散相权，加强皇权，提高行政效率。与西方三权分立有本质区别！"
+    },
+    {
+      title:"唐代文化", sub:"诗歌·艺术·对外交流",
+      tags:[["唐诗","gold"],["丝绸之路","jade"],["玄奘","red"],["鉴真","sky"]],
+      points:[
+        ["📖","<strong>唐诗鼎盛</strong>：李白（诗仙·浪漫主义）、杜甫（诗圣·现实主义）、白居易（新乐府运动）。"],
+        ["🛣️","<strong>对外交流</strong>：丝绸之路（陆路+海上）连接东西方，长安是国际大都市。"],
+        ["📿","<strong>玄奘西行</strong>：贞观年间赴天竺（印度）取经，带回佛经657部，著《大唐西域记》。"],
+        ["⛵","<strong>鉴真东渡</strong>：唐代高僧六次东渡日本（754年成功），传播佛教和中国文化。"],
+        ["🎨","<strong>艺术成就</strong>：敦煌莫高窟壁画、唐三彩、颜真卿·柳公权书法。"],
+      ],
+      tip:"玄奘西行、鉴真东渡体现了唐代开放包容的对外政策，也是中外文化交流的重要案例！"
+    }
+  ],
+  chars: [
+    {e:"🌟",n:"唐太宗",t:"李世民·唐朝第二位皇帝（598—649年）",
+     badge:"明君典范",bc:"#d4a017",
+     body:"发动玄武门之变，登上帝位，开创贞观之治。<br>主要成就：<br>• <b>政治</b>：完善三省六部制，广开言路，重用魏征<br>• <b>经济</b>：轻徭薄赋，均田制，恢复生产<br>• <b>文化</b>：重视教育，扩充国学<br>• <b>民族</b>：被尊称为天可汗，实行开明民族政策<br>• <b>外交</b>：文成公主入藏，促进汉藏友好<br><br>名言：以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。<br>💡 唐太宗是中国历史上最杰出的皇帝之一，贞观之治是治世典范。"},
+    {e:"👑",n:"武则天",t:"中国唯一女皇帝（624—705年）",
+     badge:"一代女皇",bc:"#e74c3c",
+     body:"由才人→皇后→太后→皇帝（690年改唐为周）。<br>主要贡献：<br>• <b>科举</b>：扩大科举取士范围，首创殿试和武举<br>• <b>用人</b>：不拘一格，重用寒门人才<br>• <b>农业</b>：减轻赋税，鼓励生产<br>• 在位期间，经济继续发展，史称政启开元，治宏贞观<br><br>争议：手段残忍，大肆杀戮反对者；但历史功绩不可否认。<br>💡 武则天首创的殿试制度，一直延续到清朝末年！"},
+    {e:"📿",n:"玄奘",t:"高僧·唐朝（602—664年）",
+     badge:"西行求法",bc:"#2ecc71",
+     body:"俗名陈祎，洛州人。<br>• 贞观三年（629年）西行取经，历经18年<br>• 到达天竺（印度），学习佛法，带回佛经657部<br>• 回国后翻译佛经，著《大唐西域记》<br>• 《西游记》中唐僧的原型<br><br>意义：促进了中印文化交流，保存了大量印度古代资料（印度后来许多历史记录依赖此书）。<br>💡 玄奘西行体现了唐朝开放的对外政策，也是中外文化交流的典范。"},
+  ],
+  quiz: [
+    {"q": "隋朝创立科举制最重要的历史意义是什么？", "opts": ["增加国家收入", "打破贵族垄断以才能选拔人才扩大统治基础", "让所有人都能做官", "取消贵族一切特权"], "ans": 1, "ok": "科举制打破贵族垄断通过考试选拔人才扩大统治基础提高官员素质，影响中国1300年！", "no": "科举制最重要意义：打破贵族垄断！以才能而非出身选拔官员是选官制度的重大进步。"},
+    {"q": "唐朝三省六部制中三省分别负责什么？", "opts": ["立法司法行政", "决策审核执行（中书→门下→尚书）", "财政军事外交", "皇帝宰相地方官"], "ans": 1, "ok": "中书省（起草诏令/决策）→门下省（审核）→尚书省（执行），相互制衡提高效率削弱相权。", "no": "三省职能：中书省决策→门下省审核→尚书省执行。三省制衡最终目的是加强皇权。"},
+    {"q": "安史之乱对唐朝最深远的影响是什么？", "opts": ["唐朝立即灭亡", "唐朝由盛转衰藩镇割据局面形成", "经济完全崩溃", "文化发展停滞"], "ans": 1, "ok": "安史之乱（755—763年）是唐朝由盛转衰转折点，此后藩镇割据愈演愈烈中央权威大降最终导致唐朝灭亡。", "no": "安史之乱最深远影响：唐朝由盛转衰藩镇割据局面形成！这是唐朝走向衰亡的开始。"},
+    {"q": "隋朝大运河以哪个城市为中心？", "opts": ["长安", "洛阳", "开封", "北京"], "ans": 1, "ok": "隋朝大运河以洛阳为中心南起余杭（杭州）北至涿郡（北京）全长2000多公里加强南北经济文化交流。", "no": "隋朝大运河以洛阳为中心！洛阳是隋朝东都大运河的南北交汇点。"},
+    {"q": "唐太宗贞观之治出现的原因是什么？", "opts": ["大规模对外扩张", "吸取隋亡教训轻徭薄赋广纳谏言", "推行严苛法律", "闭关锁国"], "ans": 1, "ok": "唐太宗以隋亡为鉴认识水能载舟亦能覆舟，轻徭薄赋广开言路重用魏征完善三省六部制开创贞观之治。", "no": "贞观之治原因：吸取隋亡教训！减轻人民负担广纳谏言以德治国。"},
+    {"q": "隋朝统一全国在哪一年？", "opts": ["581年", "589年", "618年", "626年"], "ans": 1, "ok": "589年杨坚（隋文帝）灭南陈统一南北结束自西晋末年以来近300年分裂局面。", "no": "589年隋文帝杨坚灭陈统一全国！581年建立隋朝589年灭陈统一。"},
+    {"q": "武则天对科举制有什么贡献？", "opts": ["废除科举制", "首创殿试和武举", "恢复九品中正制", "限制取士名额"], "ans": 1, "ok": "武则天首创殿试（皇帝亲自面试考生）和武举（选拔军事人才）扩大取士范围重用寒门。殿试制度一直延续到清朝！", "no": "武则天首创殿试和武举！殿试皇帝亲自面试，武举选拔军事人才。体现不拘一格用人的风格。"},
+    {"q": "开元盛世出现在什么时期？", "opts": ["唐玄宗在位前期（713—741年）", "唐太宗在位期间", "武则天在位期间", "唐玄宗在位后期"], "ans": 0, "ok": "开元盛世是唐玄宗李隆基在位前期（713—741年）政治清明经济繁荣文化昌盛，唐朝达到全盛时期。", "no": "开元盛世在唐玄宗前期（713—741年）！注意同一皇帝前后判若两人：前期开元盛世后期天宝年间安史之乱。"},
+    {"q": "玄奘西行取经去了哪个国家？", "opts": ["日本", "天竺（今印度）", "波斯", "大食"], "ans": 1, "ok": "玄奘于贞观年间西行赴天竺（今印度）取经历经18年带回佛经657部著《大唐西域记》。是《西游记》唐僧原型。", "no": "玄奘去了天竺（今印度）！629年西行经西域到天竺学习佛法促进中印文化交流。"},
+    {"q": "鉴真东渡的目的地是哪里？", "opts": ["朝鲜", "日本", "越南", "印度"], "ans": 1, "ok": "鉴真（唐代高僧）六次东渡日本754年成功到达传播佛教戒律和中国文化（建筑雕塑医药等）对日本文化影响深远。", "no": "鉴真东渡去了日本！六次东渡754年成功抵达奈良传播佛教和中国文化是中日文化交流重要人物。"},
+    {"q": "六部中不包括哪个？", "opts": ["吏部", "户部", "礼部", "学部"], "ans": 3, "ok": "六部：吏（人事）户（财政户籍）礼（教育外交祭祀）兵（军事）刑（司法）工（工程建设）。没有学部。", "no": "六部中没有学部！六部：吏户礼兵刑工。吏管官员户管钱粮礼管教育兵管军事刑管司法工管建设。"},
+    {"q": "唐诗三位代表诗人是？", "opts": ["屈原陶渊明谢灵运", "李白（诗仙）杜甫（诗圣）白居易", "苏轼辛弃疾李清照", "韩愈柳宗元欧阳修"], "ans": 1, "ok": "李白（诗仙浪漫主义）、杜甫（诗圣现实主义）、白居易（新乐府运动）是唐诗三座高峰。", "no": "唐诗三代表：李白诗仙、杜甫诗圣、白居易！苏轼等是宋代词人韩柳欧是散文家。"},
+    {"q": "隋大运河北端和南端分别是？", "opts": ["长安和广州", "涿郡（北京）和余杭（杭州）", "洛阳和成都", "开封和南京"], "ans": 1, "ok": "大运河北起涿郡（今北京）南至余杭（今杭州）以洛阳为中心分为永济渠通济渠邗沟江南河四段全长2000多公里。", "no": "北起涿郡（北京）南至余杭（杭州）！世界最长古代运河促进南北经济文化交流。"},
+    {"q": "三省六部制核心作用是什么？", "opts": ["扩大相权", "削弱相权加强皇权提高行政效率", "让地方参与中央决策", "实行民主制度"], "ans": 1, "ok": "三省六部制核心设计：将相权一分为三（中书决策→门下审核→尚书执行）相互制衡最终目的是削弱相权加强皇权。与西方三权分立有本质区别！", "no": "核心作用：削弱相权加强皇权！将丞相一人权力分散到三省相互制衡最终都听命于皇帝。"},
+    {"q": "唐朝由盛转衰的转折点是什么？", "opts": ["贞观之治", "开元盛世", "安史之乱（755—763年）", "黄巢起义"], "ans": 2, "ok": "755年安禄山史思明发动叛乱持续8年唐朝由盛转衰。此后藩镇割据宦官专权国力大降最终导致唐朝灭亡。", "no": "唐朝由盛转衰转折点是安史之乱！755—763年安禄山史思明叛乱唐朝从此一蹶不振。"},
+    {"q": "文成公主入藏的意义是什么？", "opts": ["加强唐与突厥联系", "促进汉藏友好加强西藏与中原联系", "唐朝征服吐蕃", "导致唐蕃战争"], "ans": 1, "ok": "唐太宗时期文成公主嫁吐蕃赞普松赞干布促进汉藏友好加强西藏与中原政治经济文化联系。", "no": "意义：促进汉藏友好加强西藏与中原联系！文成公主入藏带去中原先进技术文化。"},
+    {"q": "隋朝开创的三省六部制被哪个朝代继承完善？", "opts": ["秦朝", "汉朝", "唐朝", "宋朝"], "ans": 2, "ok": "唐朝继承并完善了隋朝的三省六部制使其成为中国封建社会中央官制的标准模式一直沿用到清朝。", "no": "唐朝继承和完善了三省六部制！隋朝创立唐朝完善此后成为中央政府标准架构。"},
+    {"q": "唐三彩是什么？", "opts": ["一种诗歌体裁", "唐代低温铅釉陶器以黄绿白三色为主", "一种绘画风格", "一种音乐形式"], "ans": 1, "ok": "唐三彩是唐代低温铅釉陶器以黄绿白三色为主造型多样（人物动物器物）体现唐代手工业高度发达。", "no": "唐三彩是唐代陶瓷工艺品！低温铅釉陶器以黄绿白三色为主造型生动多样。"}
+  ]
+},
+
+// ─────────────────────────────────
+5: {
+  knowledge: [
+    {
+      title:"宋朝的政治", sub:"960年—1279年",
+      tags:[["重文轻武","red"],["科举繁荣","gold"],["王安石变法","jade"],["积贫积弱","sky"]],
+      points:[
+        ["🏛️","<strong>宋太祖</strong>：陈桥兵变，黄袍加身，建立北宋。杯酒释兵权——和平解除武将兵权。"],
+        ["📝","<strong>重文轻武</strong>：宋朝大力扩充科举，文官主导政治。优点：文化繁荣；缺点：军事积弱。"],
+        ["⭐","<strong>王安石变法</strong>（1069年）：青苗法、募役法、农田水利法，目的是富国强兵，但触动保守派利益而失败。"],
+        ["🏔️","<strong>北宋灭亡</strong>（1127年）：金军南下，靖康之变，徽宗、钦宗被俘。"],
+        ["🌊","<strong>南宋</strong>（1127—1279年）：定都临安（杭州），岳飞抗金，但主和派占上风，最终被蒙古灭亡。"],
+      ],
+      mnemonic:"杯酒释权宋太祖，重文轻武科举旺\n王安石法难推行，靖康之变宋南渡",
+      tip:"宋朝重文轻武的双面性：文化经济高度繁荣，但军事积弱，屡受外族侵扰，这是高考常考的矛盾现象！"
+    },
+    {
+      title:"宋元经济与文化", sub:"商业革命·文化高峰",
+      tags:[["经济重心南移","red"],["商品经济","gold"],["宋词","jade"],["四大发明","sky"]],
+      points:[
+        ["💰","<strong>经济重心南移完成</strong>：至南宋，苏湖熟，天下足，南方经济全面超过北方。"],
+        ["🏪","<strong>商品经济发展</strong>：出现纸币（交子·北宋四川）、城市繁荣（东京，如《清明上河图》）、夜市兴盛。"],
+        ["📖","<strong>宋词鼎盛</strong>：苏轼（豪放派）、李清照（婉约派）、辛弃疾（爱国词人）。"],
+        ["🧭","<strong>四大发明完善</strong>：<span class='red'>印刷术</span>（毕昇活字）、<span class='gold'>指南针</span>（用于航海）、<span class='jade'>火药</span>（用于武器）、造纸术（汉代已有）。"],
+        ["🎨","<strong>元朝</strong>（1271—1368年）：忽必烈建立，设行省制度，<span class='sky'>行省制</span>是省级行政区划的开端！"],
+      ],
+      mnemonic:"苏湖熟来天下足，交子出现纸币兴\n活字印刷指南针，火药应用宋朝盛",
+      tip:"行省制度是元朝最重要的政治制度，是今天中国省级行政区划的起源！四大发明传入欧洲，推动了世界历史进程。"
+    },
+    {
+      title:"元朝的大一统", sub:"1271年—1368年",
+      tags:[["行省制","red"],["宣政院","gold"],["民族融合","jade"],["中外交流","sky"]],
+      points:[
+        ["🐎","<strong>蒙古崛起</strong>：1206年铁木真（成吉思汗）统一蒙古各部，建立蒙古政权，随后发动大规模征服战争。"],
+        ["👑","<strong>忽必烈建元</strong>（1271年）：定都大都（北京），1279年灭南宋，完成全国统一。"],
+        ["🏛️","<strong>行省制度</strong>：全国设10个行省，另设<span class='red'>宣政院</span>管理西藏和全国宗教事务，这是中央政府对西藏有效管辖的开始。"],
+        ["🤝","<strong>民族融合</strong>：元朝是统一多民族国家发展的重要阶段，回族的形成就是元朝民族融合的产物。"],
+        ["⛵","<strong>中外交流</strong>：马可·波罗来华（1275年），《马可·波罗游记》激起欧洲对东方的向往。海上丝绸之路繁荣。"],
+      ],
+      mnemonic:"成吉思汗统草原，忽必烈建大元朝\n行省制度创新制，宣政院来管西藏",
+      tip:"元朝行省制是今天中国省级行政区划的起源；宣政院管辖西藏说明西藏在元朝已正式归入中国版图！"
+    }
+  ],
+  chars: [
+    {e:"📝",n:"王安石",t:"改革家·北宋（1021—1086年）",
+     badge:"变法先驱",bc:"#d4a017",
+     body:"字介甫，临川（今江西）人，宋神宗时推行变法。<br>主要变法内容：<br>• <b>青苗法</b>：政府低息贷款给农民，打击高利贷<br>• <b>募役法</b>：交钱代替服役，减轻农民负担<br>• <b>农田水利法</b>：兴修水利，发展农业<br>• <b>保甲法</b>：加强地方治安<br><br>失败原因：触动大地主、大官僚利益，遭到司马光等保守派强烈反对。<br>💡 王安石变法虽然失败，但体现了改革图强的精神，是中国历史上重要的改革实践。"},
+    {e:"📖",n:"苏轼",t:"文学家·北宋（1037—1101年）",
+     badge:"豪放词宗",bc:"#2ecc71",
+     body:"字子瞻，号东坡居士，眉山（今四川）人。<br>文学成就：<br>• 宋词豪放派代表，大江东去，浪淘尽，千古风流人物<br>• 散文名家，唐宋八大家之一<br>• 书法：宋四家之一（苏黄米蔡）<br>• 绘画：文人画的倡导者<br><br>一生三次被贬，但豁达乐观，留下大量文化遗产。<br>💡 苏轼是中国文化史上少有的全能型艺术家，诗词文书画五绝。"},
+    {e:"⚔️",n:"岳飞",t:"抗金名将·南宋（1103—1142年）",
+     badge:"民族英雄",bc:"#e74c3c",
+     body:"字鹏举，相州汤阴人，南宋著名抗金将领。<br>主要事迹：<br>• 组建岳家军，纪律严明，冻死不拆屋，饿死不掳掠<br>• 郾城大捷（1140年），大败金军主力<br>• 被秦桧以莫须有罪名杀害于风波亭<br>• 宋孝宗时平反，追谥武穆<br><br>名句：三十功名尘与土，八千里路云和月（《满江红》）<br>💡 岳飞是中国历史上忠勇爱国的典范，其精神激励了无数后人。"},
+    {e:"🐎",n:"忽必烈",t:"元朝建立者（1215—1294年）",
+     badge:"大元皇帝",bc:"#5dade2",
+     body:"成吉思汗之孙，元朝的开国皇帝。<br>主要贡献：<br>• 1271年建立元朝，定都大都（北京）<br>• 1279年灭南宋，统一全国<br>• 设立行省制度，加强对全国的统治<br>• 设宣政院管理西藏事务<br>• 发展经济，修通惠河，保障大都供粮<br><br>💡 元朝是中国历史上第一个由少数民族建立的大一统王朝，忽必烈对中华民族的统一和发展有重要贡献。"},
+  ],
+  quiz: [
+    {"q": "宋朝重文轻武政策主要目的是？", "opts": ["发展文化教育", "防止武将专权维护皇权稳定", "节省军事开支", "提高官员文化水平"], "ans": 1, "ok": "宋太祖吸取五代十国武将专权教训杯酒释兵权推行重文轻武，根本目的是防止武将专权巩固皇权。", "no": "根本目的是防止武将专权！宋太祖经历了藩镇割据和武将篡位决心用文官压制武将以稳定皇权。"},
+    {"q": "经济重心南移最终完成于哪个朝代？", "opts": ["唐朝", "北宋", "南宋", "元朝"], "ans": 2, "ok": "经济重心南移：西晋南迁开始→唐朝加速→南宋最终完成。南宋时苏湖熟天下足南方经济全面超过北方。", "no": "经济重心南移最终完成于南宋！西晋开始南迁唐朝加速南宋时南方经济全面超越北方。"},
+    {"q": "元朝对后世影响最深远的制度？", "opts": ["科举制", "行省制", "均田制", "三省六部制"], "ans": 1, "ok": "元朝行省制度是省级行政区划开端，今天中国省级制度就是从行省制发展而来影响延续至今！", "no": "是行省制！元朝将全国分为行中书省（简称行省）是今天省级区划的起源。"},
+    {"q": "世界上最早纸币交子出现在哪个朝代？", "opts": ["唐朝", "北宋", "南宋", "元朝"], "ans": 1, "ok": "北宋四川地区出现交子是世界上最早的纸币体现宋代商品经济高度发展是世界货币史上重大创新。", "no": "交子出现在北宋！四川地区商品经济发达铁钱笨重出现纸币交子。"},
+    {"q": "北宋灭亡后南宋定都在哪里？", "opts": ["开封", "洛阳", "临安（今杭州）", "南京"], "ans": 2, "ok": "靖康之变（1127年）后宋室南迁定都临安（今杭州）史称南宋。此后与金朝对峙直到被元所灭。", "no": "南宋定都临安（今杭州）！北宋都城是开封靖康之变后皇室南迁。"},
+    {"q": "王安石变法核心目的是什么？", "opts": ["推翻宋朝统治", "富国强兵", "恢复分封制", "削弱皇权"], "ans": 1, "ok": "王安石变法核心目的：富国强兵。通过青苗法募役法农田水利法等改变积贫积弱局面但触动保守派利益最终失败。", "no": "核心目的是富国强兵！青苗法募役法农田水利法等都为了增强国力改善财政。"},
+    {"q": "王安石变法失败的根本原因？", "opts": ["王安石能力不足", "触动大地主大官僚利益遭保守派反对", "外国干涉", "变法内容太少"], "ans": 1, "ok": "变法触动大地主大官僚既得利益遭司马光等保守派强烈反对。根本上是改革与守旧利益冲突。", "no": "失败原因：触动大地主大官僚利益！司马光等保守派代表地主阶级利益反对改革导致变法失败。"},
+    {"q": "活字印刷术是谁发明的？", "opts": ["蔡伦", "毕昇（北宋）", "张衡", "祖冲之"], "ans": 1, "ok": "北宋毕昇发明活字印刷术用胶泥刻字烧制成活字排版印刷大大提高了印刷效率是印刷史上重大革命。", "no": "活字印刷术是毕昇发明的（北宋）！蔡伦改进造纸术（东汉）张衡地动仪祖冲之圆周率。"},
+    {"q": "成吉思汗的主要功绩是什么？", "opts": ["建立元朝", "统一蒙古各部建立蒙古政权", "修建大运河", "发明火药"], "ans": 1, "ok": "1206年铁木真统一蒙古各部建立蒙古政权被尊为成吉思汗。他奠定蒙古帝国基础其子孙继续扩张。", "no": "成吉思汗功绩：统一蒙古各部建立蒙古政权！建立元朝的是其孙忽必烈（1271年）。"},
+    {"q": "元朝宣政院管辖什么？", "opts": ["全国军事", "全国财政", "西藏和全国宗教事务", "科举考试"], "ans": 2, "ok": "元朝设宣政院管理西藏地区和全国宗教事务这是中央政府对西藏实行有效管辖的重要标志。", "no": "宣政院管辖西藏和全国宗教事务！证明西藏在元朝已正式纳入中央政府管辖范围。"},
+    {"q": "苏轼文学风格属于什么流派？", "opts": ["婉约派", "豪放派", "山水田园派", "边塞诗派"], "ans": 1, "ok": "苏轼（东坡居士）是宋词豪放派代表大江东去浪淘尽千古风流人物。也是散文名家书画家是全能型艺术家。", "no": "苏轼是豪放派代表！婉约派代表是李清照柳永。苏轼诗词文书画五绝。"},
+    {"q": "宋朝科举与唐朝最大变化是什么？", "opts": ["取消科举", "取消门第限制大规模扩招", "只允许贵族参加", "恢复九品中正制"], "ans": 1, "ok": "宋朝大力扩充科举规模取消门第限制实行糊名誊录制（防作弊）使更多平民子弟入仕形成文官政治。", "no": "最大变化：取消门第限制大规模扩招！唐朝仍有门第影响宋朝面向全社会大规模取士。"},
+    {"q": "四大发明哪项在宋朝用于航海？", "opts": ["造纸术", "印刷术", "火药", "指南针"], "ans": 3, "ok": "指南针在宋朝被用于航海大大促进海上交通贸易。后经阿拉伯传入欧洲对新航路开辟起重要作用。", "no": "指南针用于航海！宋朝航海技术发达罗盘应用于航海是重大技术突破后传入欧洲。"},
+    {"q": "宋代城市与唐代相比显著变化是什么？", "opts": ["城市规模变小", "打破坊市界限出现夜市和早市", "取消商业活动", "恢复严格坊市制度"], "ans": 1, "ok": "宋代打破唐代坊市制度出现沿街商铺夜市早市。《清明上河图》展现宋代城市繁华景象。", "no": "宋代打破坊市界限！唐代居民区和商业区严格分开有宵禁。宋代取消限制沿街开店夜市繁荣。"},
+    {"q": "岳飞被杀害的根本原因是什么？", "opts": ["打了败仗", "宋高宗和秦桧担心岳飞军权过大威胁皇权", "岳飞要造反", "金国要求"], "ans": 1, "ok": "岳飞抗金战功卓著但宋高宗和秦桧担心武将权力过大（宋朝重文轻武国策）以莫须有罪名杀害向金求和。", "no": "根本原因：主和派担心岳飞军权过大！表面秦桧陷害实质是宋朝对武将的猜忌和不信任。"},
+    {"q": "元朝民族等级制度将人分为几等？", "opts": ["三等", "四等（蒙古人色目人汉人南人）", "五等", "两等"], "ans": 1, "ok": "元朝实行四等人制：蒙古人（统治）色目人（西域各族）汉人南人（原南宋汉族）。是民族歧视政策。", "no": "四等人：蒙古人→色目人→汉人→南人！是元朝民族歧视和压迫政策的重要体现。"},
+    {"q": "李清照词风属于什么流派？", "opts": ["豪放派", "婉约派", "边塞诗派", "现实主义"], "ans": 1, "ok": "李清照是婉约派代表词人以细腻婉转哀愁凄美风格著称。代表作《声声慢》寻寻觅觅冷冷清清。", "no": "李清照是婉约派代表！与苏轼豪放派形成鲜明对比风格细腻婉约深沉动人。"},
+    {"q": "宋太祖杯酒释兵权的直接目的是？", "opts": ["让武将退休享福", "和平解除武将兵权防止兵变篡位", "削减军费开支", "让武将去读书"], "ans": 1, "ok": "赵匡胤自己通过陈桥兵变黄袍加身夺权担心武将效仿用杯酒释兵权和平解除石守信等大将兵权。", "no": "直接目的：和平解除武将兵权防止兵变！赵匡胤自己是兵变上位深知武将掌兵的危险性。"}
+  ]
+},
+
+// ─────────────────────────────────
+6: {
+  knowledge: [
+    {
+      title:"明朝的专制统治", sub:"1368年—1644年",
+      tags:[["废丞相","red"],["内阁","gold"],["特务统治","jade"],["八股取士","sky"]],
+      points:[
+        ["👑","<strong>明太祖朱元璋</strong>：1368年建立明朝，定都南京。<span class='red'>废除丞相</span>（胡惟庸案，1380年），皇权高度集中。"],
+        ["🏛️","<strong>内阁制度</strong>：明成祖设内阁，协助皇帝处理政务，但<span class='red'>无决策权</span>，与丞相有本质区别。"],
+        ["🕵️","<strong>特务统治</strong>：锦衣卫（太祖设）、东厂（成祖设）、西厂，监视百官和百姓，<span class='red'>强化皇权专制</span>。"],
+        ["📝","<strong>八股取士</strong>：科举考试限定格式（八股文），内容限于四书五经，<span class='red'>禁锢思想</span>，不利于创新。"],
+        ["🌊","<strong>郑和下西洋</strong>（1405—1433年）：七次出使，到达非洲东海岸，是世界航海史上的壮举！"],
+      ],
+      mnemonic:"太祖废相权独揽，内阁设来辅皇权\n锦衣东厂特务控，八股取士思想禁",
+      tip:"废丞相是明朝君主专制达到新高峰的标志！内阁不等于丞相——内阁是皇帝的秘书机构，无法定决策权。"
+    },
+    {
+      title:"清朝的专制与危机", sub:"1644年—1840年",
+      tags:[["军机处","red"],["文字狱","gold"],["闭关锁国","jade"],["康乾盛世","sky"]],
+      points:[
+        ["🏔️","<strong>清朝建立</strong>：1644年，李自成攻入北京，明亡。吴三桂引清军入关，清朝建立。"],
+        ["🏛️","<strong>军机处</strong>（雍正年间设立）：军机大臣直接听命于皇帝，跪受笔录，<span class='red'>君主专制达到顶峰</span>！"],
+        ["📚","<strong>文字狱</strong>：大兴文字狱，迫害知识分子，严重压制思想文化，《四库全书》也是对文化的控制。"],
+        ["🚪","<strong>闭关锁国</strong>：严格限制对外贸易，仅保留广州一口通商，<span class='red'>错失工业革命机遇</span>，落后于世界。"],
+        ["☀️","<strong>康乾盛世</strong>（康熙·雍正·乾隆）：经济繁荣，疆域扩大，但潜伏危机——闭关锁国使中国逐渐落后。"],
+      ],
+      mnemonic:"军机处设专制峰，文字狱兴思想控\n闭关锁国错时机，康乾盛世潜危机",
+      tip:"军机处的设立是中国古代君主专制达到顶峰的标志！闭关锁国使清朝错过了工业革命，是近代落后的重要原因！"
+    },
+    {
+      title:"明清经济与科技", sub:"资本主义萌芽·科技总结",
+      tags:[["资本主义萌芽","red"],["商帮","gold"],["科技著作","jade"],["西学东渐","sky"]],
+      points:[
+        ["💰","<strong>资本主义萌芽</strong>：明中后期，江南丝织业出现机户出资、机工出力的雇佣关系，表明<span class='red'>资本主义萌芽</span>产生。"],
+        ["🏪","<strong>商帮兴起</strong>：徽商、晋商等商帮活动范围遍及全国，长途贩运贸易繁荣。"],
+        ["📖","<strong>科技著作</strong>：李时珍《本草纲目》（药物学巨著）、徐光启《农政全书》、宋应星《天工开物》（17世纪工艺百科全书）。"],
+        ["🌏","<strong>西学东渐</strong>：明末清初，利玛窦等传教士来华，带来西方科技知识，促进了中西文化交流。"],
+      ],
+      tip:"资本主义萌芽是高考重点！关键特征：雇佣关系（机户出资、机工出力）。但中国的资本主义萌芽始终没有发展成资本主义经济。"
+    }
+  ],
+  chars: [
+    {e:"🌊",n:"郑和",t:"航海家·明朝（1371—1433年）",
+     badge:"航海壮举",bc:"#5dade2",
+     body:"云南人，回族，本姓马，赐姓郑。<br>七次下西洋（1405—1433年）：<br>• 最远到达非洲东海岸和红海沿岸<br>• 船队规模庞大（最大宝船长44丈）<br>• 加强了中国与亚非国家的联系<br>• 是世界航海史上的伟大壮举<br><br>与欧洲航海的区别：郑和下西洋以宣扬国威为主，不是殖民扩张，也没有带来商业利益。<br>💡 郑和下西洋比哥伦布发现美洲（1492年）早87年，是世界航海史的奇迹！"},
+    {e:"📖",n:"李贽",t:"思想家·明朝（1527—1602年）",
+     badge:"离经叛道",bc:"#e74c3c",
+     body:"福建泉州人，明朝著名思想家。<br>• 挑战儒家传统权威，批判存天理，灭人欲<br>• 反对以孔子是非为是非，主张个性自由<br>• 肯定农民起义，赞扬商人<br>• 被视为异端，最终被迫害致死<br><br>💡 李贽的思想是明朝商品经济发展、市民阶层壮大的产物，代表了新兴的启蒙思想萌芽。"},
+    {e:"👑",n:"朱元璋",t:"明太祖·明朝建立者（1328—1398年）",
+     badge:"布衣天子",bc:"#d4a017",
+     body:"字国瑞，濠州（今安徽凤阳）人，出身贫寒。<br>主要事迹：<br>• 参加红巾军起义，由南向北统一全国<br>• 1368年建立明朝，定都南京<br>• 废除丞相制度，高度集权<br>• 设锦衣卫，加强对百官的控制<br>• 推行屯田，恢复经济<br><br>争议：勤政爱民但残忍多疑，大杀功臣。<br>💡 朱元璋是中国历史上唯一真正出身贫农的开国皇帝。"},
+    {e:"☀️",n:"康熙帝",t:"清圣祖·玄烨（1654—1722年）",
+     badge:"千古一帝",bc:"#2ecc71",
+     body:"清朝入关后第二位皇帝，在位61年。<br>主要功绩：<br>• 平定三藩之乱（1681年）<br>• 统一台湾（1683年，设台湾府）<br>• 抗击沙俄，签订《尼布楚条约》（1689年）<br>• 三次亲征噶尔丹，稳定西北边疆<br>• 组织编纂《康熙字典》《古今图书集成》<br><br>💡 康熙帝奠定了清朝大一统的版图，开创了康乾盛世。"},
+  ],
+  quiz: [
+    {"q": "明太祖废除丞相制度主要目的是？", "opts": ["减少政府开支", "防止大臣专权将权力集中于皇帝", "提高行政效率", "响应民意"], "ans": 1, "ok": "废除丞相（胡惟庸案后1380年）根本目的是防止大臣专权将行政权力直接集中到皇帝手中是君主专制强化的重要标志。", "no": "废丞相目的：防止大臣专权将权力集中于皇帝！这是明朝君主专制进一步加强的重要体现。"},
+    {"q": "清朝军机处的设立说明了什么？", "opts": ["实行民主政治", "君主专制发展到顶峰", "地方势力加强", "丞相权力扩大"], "ans": 1, "ok": "军机大臣只能跪受笔录完全听命于皇帝没有任何决策权。军机处的设立标志着中国古代君主专制达到了顶峰。", "no": "军机处设立说明君主专制达到顶峰！军机大臣跪受笔录皇帝独揽一切权力。"},
+    {"q": "明清闭关锁国最严重后果是什么？", "opts": ["减少外贸收入", "错过工业革命机遇使中国逐渐落后于西方", "导致国内农业衰退", "引发农民起义"], "ans": 1, "ok": "闭关锁国使中国错过工业革命（18世纪）发展机遇，中国与西方差距越来越大为近代落后挨打埋下祸根。", "no": "最严重后果：错过工业革命机遇中国逐渐落后于西方！这是近代中国落后挨打的重要根源。"},
+    {"q": "明中后期机户出资机工出力现象说明什么？", "opts": ["奴隶制经济复苏", "资本主义萌芽产生", "封建经济衰退", "农村自然经济强化"], "ans": 1, "ok": "机户出资（提供设备原料）机工出力（出卖劳动力）的雇佣关系是资本主义生产关系基本特征表明资本主义萌芽产生。", "no": "这说明资本主义萌芽产生！雇佣关系出现是资本主义生产核心特征但中国萌芽始终没有壮大。"},
+    {"q": "郑和下西洋与欧洲新航路最本质区别？", "opts": ["船队规模不同", "目的不同：郑和宣扬国威，欧洲殖民扩张获取商业利益", "航行距离不同", "航海技术不同"], "ans": 1, "ok": "郑和下西洋目的是宣扬国威建立朝贡体系不以商业利益殖民扩张为目的；欧洲航海为寻找新航路获取商业利益进行殖民扩张。", "no": "最本质区别是目的不同！郑和宣扬国威朝贡为主欧洲殖民扩张获取商业利益为主。"},
+    {"q": "明代内阁与丞相的根本区别？", "opts": ["名称不同", "内阁是皇帝秘书咨询机构无法定决策权；丞相有法定行政决策权", "内阁权力更大", "两者没有区别"], "ans": 1, "ok": "内阁大学士只是皇帝秘书/顾问没有法定决策权。而丞相是正式最高行政长官有法定权力。高频考点！", "no": "根本区别：内阁无法定决策权！内阁是皇帝秘书班子丞相是法定最高行政长官。"},
+    {"q": "八股取士对明清社会的影响？", "opts": ["促进思想解放", "禁锢知识分子思想格式僵化不利于创新", "提高科技水平", "推动社会变革"], "ans": 1, "ok": "八股取士限定考试格式（八股文）和内容（四书五经）严重禁锢知识分子思想不利于科技创新和社会进步。", "no": "八股取士禁锢了思想！格式死板必须写八股内容限定四书五经不能有个人见解。"},
+    {"q": "康熙帝巩固统一多民族国家最重要贡献？", "opts": ["闭关锁国", "平定三藩统一台湾抗击沙俄平定噶尔丹", "废除科举", "推行文字狱"], "ans": 1, "ok": "康熙帝平定三藩（1681）统一台湾设台湾府（1683）抗击沙俄签《尼布楚条约》（1689）三次亲征噶尔丹奠定清朝大一统版图。", "no": "贡献：平三藩统一台湾抗击沙俄平定噶尔丹！康熙在位61年巩固了统一多民族国家。"},
+    {"q": "锦衣卫和东厂的性质是什么？", "opts": ["军事机构", "特务机构直接听命于皇帝", "司法机构", "外交机构"], "ans": 1, "ok": "锦衣卫（太祖设）和东厂（成祖设）是明朝特务机构直接听命于皇帝监视百官和百姓是皇权强化君主专制发展的体现。", "no": "锦衣卫和东厂是特务机构！直接为皇帝服务监视百官和百姓体现皇权高度集中。"},
+    {"q": "朱元璋建立明朝是通过什么途径？", "opts": ["篡位夺权", "由农民起义领袖到皇帝", "外族入侵夺取政权", "禅让继承"], "ans": 1, "ok": "朱元璋出身贫苦农民参加红巾军起义由南向北推翻元朝1368年建立明朝定都南京。是中国历史上唯一真正出贫农的开国皇帝。", "no": "朱元璋通过农民起义当皇帝！出身贫农→参加红巾军→成长为领袖→推翻元朝→建立明朝。"},
+    {"q": "清朝文字狱的目的是什么？", "opts": ["发展文化", "控制思想消除反清言论强化专制统治", "推广儒学", "提高文学水平"], "ans": 1, "ok": "清朝大兴文字狱对涉及反清思想或敏感内容文字进行残酷迫害目的是控制思想消除异己强化专制统治严重压制文化发展。", "no": "目的是控制思想强化专制！文字狱使知识分子人人自危不敢自由思考极大压制文化发展。"},
+    {"q": "李时珍《本草纲目》是什么性质著作？", "opts": ["文学作品", "药物学巨著总结中国16世纪以前药物学成就", "农学著作", "数学著作"], "ans": 1, "ok": "李时珍（明朝）《本草纲目》是中国古代药物学集大成之作收录药物1892种被达尔文称为中国古代百科全书。", "no": "《本草纲目》是药物学巨著！李时珍历时27年完成收录药物1892种附图1100余幅。"},
+    {"q": "《天工开物》谁写的什么性质著作？", "opts": ["司马迁史书", "宋应星（明朝）中国17世纪工艺百科全书", "徐光启农书", "李时珍药书"], "ans": 1, "ok": "宋应星《天工开物》全面总结明朝农业和手工业生产技术被称为中国17世纪的工艺百科全书。", "no": "《天工开物》是宋应星所著工艺百科全书！总结农业和手工业（纺织陶瓷造纸冶铁等）生产技术。"},
+    {"q": "中国资本主义萌芽为何没发展成资本主义经济？", "opts": ["缺少劳动力", "封建制度压制（重农抑商闭关锁国苛捐杂税）", "技术落后", "外国竞争"], "ans": 1, "ok": "资本主义萌芽受封建制度重重压制：重农抑商政策闭关锁国苛捐杂税行会限制等使萌芽始终无法突破成长为资本主义经济。", "no": "主要原因是封建制度压制！重农抑商闭关锁国高额税收行会垄断使萌芽始终被限制。"},
+    {"q": "雍正帝设立军机处直接原因？", "opts": ["减轻工作量", "应对西北军务提高决策效率加强皇权", "削弱武将权力", "学习西方制度"], "ans": 1, "ok": "雍正年间为应对西北军务（准噶尔战争）设军机房后发展为军机处。军机大臣跪受笔录完全听命于皇帝使皇权专制达到顶峰。", "no": "直接原因是应对西北军务！雍正设军机处最初是处理军务后成为全国最高决策机构。"},
+    {"q": "明清中国从领先变为落后的转折点？", "opts": ["明朝建立", "闭关锁国错过工业革命", "清朝建立", "郑和下西洋"], "ans": 1, "ok": "明清闭关锁国政策（仅留广州一口通商）使中国与正在发生工业革命的西方隔绝逐渐从世界经济领先变为落后。", "no": "转折点是闭关锁国错过工业革命！18世纪西方开始工业革命时中国闭关锁国差距从此拉大。"},
+    {"q": "徽商和晋商属于什么现象？", "opts": ["官办商业", "商帮（地域性商业集团）长途贩运贸易", "国有企业", "手工业行会"], "ans": 1, "ok": "明清出现以地域关系为纽带的商帮（徽商晋商等）经营长途贩运贸易体现商品经济发展但始终未发展为现代资本主义商业。", "no": "是商帮（地域性商业集团）！徽商（安徽）晋商（山西）经营范围遍及全国长途贩运贸易繁荣。"},
+    {"q": "利玛窦来华的意义是什么？", "opts": ["发动侵略战争", "带来西方科技促进中西文化交流（西学东渐）", "建立殖民地", "传播佛教"], "ans": 1, "ok": "明末意大利传教士利玛窦来华带来西方天文数学地理等科技知识同时将中国文化介绍到欧洲是西学东渐的代表人物。", "no": "利玛窦来华促进中西文化交流（西学东渐）！带来西方科技（地图天文数学）传播中国文化到欧洲。"}
+  ]
+},
+
+// ─────────────────────────────────
+7: {
+  knowledge: [
+    {
+      title:"鸦片战争", sub:"1840年—1842年",
+      tags:[["鸦片输入","red"],["虎门销烟","gold"],["《南京条约》","jade"],["半殖民地","sky"]],
+      points:[
+        ["🌿","<strong>战争根源</strong>：英国工业革命后急需海外市场，向中国输入鸦片，造成白银外流和社会危害。"],
+        ["🔥","<strong>虎门销烟</strong>（1839年）：林则徐在广东虎门销毁鸦片110余万公斤，成为鸦片战争的导火索。"],
+        ["⚔️","<strong>鸦片战争</strong>（1840—1842年）：英军炮击广州，清军节节败退，被迫求和。"],
+        ["📜","<strong>《南京条约》</strong>（1842年）：中国近代史上第一个不平等条约。割让香港岛、开放广厦福宁上海五口通商、赔款2100万银元。"],
+        ["❗","<strong>历史意义</strong>：中国开始沦为半殖民地半封建社会，近代史由此开端。"],
+      ],
+      mnemonic:"英国鸦片毒中华，林则徐来虎门销\n南京条约割香港，半殖民地开端朝",
+      tip:"《南京条约》是近代史第一个不平等条约，标志中国开始沦为半殖民地半封建社会，是近代史的开端！"
+    },
+    {
+      title:"第二次鸦片战争与太平天国", sub:"1851年—1864年",
+      tags:[["《天津条约》","red"],["《北京条约》","gold"],["太平天国","jade"],["洪秀全","sky"]],
+      points:[
+        ["💥","<strong>第二次鸦片战争</strong>（1856—1860年）：英法联军，火烧圆明园。《天津条约》《北京条约》——半殖民地化加深。"],
+        ["🏴","<strong>太平天国运动</strong>（1851—1864年）：洪秀全领导，建都天京（南京），颁布《天朝田亩制度》（土地平均）。"],
+        ["💡","太平天国失败原因：<span class='red'>战略失误、内讧（天京事变）、中外反动势力联合镇压</span>（曾国藩湘军+外国雇佣军）。"],
+      ],
+      tip:"太平天国是中国近代史上规模最大的农民起义，失败的根本原因是农民阶级的局限性。"
+    },
+    {
+      title:"甲午战争与《马关条约》", sub:"1894年—1895年",
+      tags:[["甲午战争","red"],["《马关条约》","gold"],["台湾割让","jade"],["民族危机","sky"]],
+      points:[
+        ["⚔️","<strong>甲午战争</strong>（1894—1895年）：日本借朝鲜问题挑衅，黄海海战北洋舰队损失惨重，战争失败。"],
+        ["📜","<strong>《马关条约》</strong>（1895年）：割辽东半岛（后赎回）、台湾、澎湖列岛；赔款2亿两白银；允许日本在华设厂；开放新通商口岸。"],
+        ["❗","<strong>历史意义</strong>：中国半殖民地化程度大大加深，民族危机空前严重，刺激列强瓜分中国狂潮。"],
+        ["🔥","<strong>台湾人民抗日</strong>：丘逢甲、刘永福领导台湾人民武装抵抗日本占领。"],
+      ],
+      mnemonic:"甲午战败失海权，马关条约耻千年\n割台赔款开设厂，民族危机到顶点",
+      tip:"《马关条约》是继《南京条约》之后最严重的不平等条约，允许在华设厂是列强从商品输出转为资本输出的标志！"
+    }
+  ],
+  chars: [
+    {e:"🔥",n:"林则徐",t:"民族英雄·清朝（1785—1850年）",
+     badge:"民族英雄",bc:"#e74c3c",
+     body:"福建侯官人，道光年间钦差大臣。<br>主要事迹：<br>• 1839年虎门销烟，销毁鸦片110余万公斤<br>• 组织广州军民抗英，加固海防<br>• 翻译西方书报，了解世情，是睁眼看世界的第一人<br>• 因战败被道光帝发配新疆伊犁<br><br>名言：苟利国家生死以，岂因祸福避趋之<br>💡 林则徐的虎门销烟是中国人民反抗外来侵略的壮举，他是当之无愧的民族英雄。"},
+    {e:"⚓",n:"邓世昌",t:"海军将领·清朝（1849—1894年）",
+     badge:"甲午英雄",bc:"#5dade2",
+     body:"广东番禺人，北洋舰队致远号管带（舰长）。<br>• 1894年黄海海战，致远号弹尽粮绝<br>• 下令撞击日舰吉野号，以身殉国<br>• 全舰246名将士大部分牺牲<br><br>名言：吾辈从军卫国，早置生死于度外<br>💡 邓世昌的英勇牺牲体现了中国军民反抗外来侵略的爱国精神，是甲午战争中最感人的英雄人物。"},
+    {e:"🏴",n:"洪秀全",t:"太平天国领袖·清朝（1814—1864年）",
+     badge:"天国天王",bc:"#d4a017",
+     body:"广东花县人，太平天国运动的发起者和领袖。<br>• 受基督教影响，创立拜上帝会<br>• 1851年金田起义，1853年建都天京（南京）<br>• 颁布《天朝田亩制度》，主张平分土地<br>• 后期沉迷享乐，天京事变后大权旁落<br>• 1864年天京陷落前病逝<br><br>💡 洪秀全领导的太平天国是中国近代史上规模最大的农民起义，沉重打击了清朝统治。"},
+    {e:"📜",n:"李鸿章",t:"晚清重臣（1823—1901年）",
+     badge:"洋务领袖",bc:"#2ecc71",
+     body:"安徽合肥人，晚清最重要的政治人物之一。<br>主要事迹：<br>• 创办淮军，镇压太平天国<br>• 领导洋务运动，创办江南制造总局、轮船招商局等<br>• 创建北洋水师（当时亚洲最强舰队）<br>• 代表清朝签订《马关条约》《辛丑条约》等不平等条约<br><br>争议：一方面推动中国近代化，一方面签订了丧权辱国的条约。评价极为复杂。<br>💡 李鸿章是近代中国转型时期的缩影，其功过至今仍有争议。"},
+  ],
+  quiz: [
+    {"q": "《南京条约》最能体现中国主权丧失的条款？", "opts": ["开放通商口岸", "割让香港岛给英国", "赔款2100万银元", "协定关税"], "ans": 1, "ok": "割让香港岛是领土主权的丧失最能体现中国主权受损。协定关税则是关税主权丧失两者都是重要考点！", "no": "割让香港岛最能体现领土主权丧失！协定关税体现关税主权丧失开放口岸体现贸易主权丧失。"},
+    {"q": "《马关条约》最新侵略内容是什么？", "opts": ["割让土地", "赔款", "允许日本在华开设工厂（资本输出）", "开放通商口岸"], "ans": 2, "ok": "允许在华设厂是资本输出标志着列强对华侵略方式从商品输出发展到资本输出是《马关条约》最具代表性的新内容。", "no": "最新内容是允许在华设厂！这代表列强从商品输出转为资本输出对中国经济控制更加深入。"},
+    {"q": "太平天国失败的根本原因是什么？", "opts": ["武器装备落后", "中外反动势力联合镇压", "领导层内讧", "农民阶级的历史局限性"], "ans": 3, "ok": "根本原因是农民阶级的历史局限性——没有先进阶级领导无法提出科学革命纲领无法克服小农意识带来的内部矛盾。", "no": "根本原因是农民阶级局限性！内讧镇压是具体原因但根本上农民阶级不能领导民主革命胜利。"},
+    {"q": "鸦片战争爆发的根本原因是什么？", "opts": ["林则徐虎门销烟", "英国工业革命后急需海外市场和原料产地", "中英文化冲突", "清朝闭关锁国"], "ans": 1, "ok": "根本原因是英国完成工业革命后急需扩大海外市场和原料产地鸦片贸易被禁只是导火索。即使没有虎门销烟英国也会找其他借口。", "no": "根本原因是英国工业革命后的扩张需求！虎门销烟只是导火索（直接原因）。"},
+    {"q": "第二次鸦片战争最严重的暴行？", "opts": ["占领广州", "火烧圆明园", "攻占天津", "签订不平等条约"], "ans": 1, "ok": "1860年英法联军攻入北京火烧圆明园被誉为万园之园的皇家园林被彻底焚毁是中国近代史上最惨痛的文化浩劫。", "no": "是火烧圆明园！1860年英法联军焚毁圆明园是人类文明史上不可磨灭的污点。"},
+    {"q": "鸦片贸易对中国最直接的危害？", "opts": ["降低犯罪率", "白银大量外流严重危害社会经济和人民健康", "促进中外交流", "增加财政收入"], "ans": 1, "ok": "英国向中国大量走私鸦片导致白银大量外流贸易逆差加剧大量中国人吸食鸦片身心受害军队战斗力下降严重威胁清朝统治。", "no": "最直接危害：白银外流人民身心受害！林则徐称几无可以御敌之兵。"},
+    {"q": "《南京条约》开放五口通商口岸是哪些？", "opts": ["广州厦门福州宁波上海", "北京天津上海广州南京", "广州深圳珠海汕头厦门", "天津青岛上海宁波福州"], "ans": 0, "ok": "五口通商：广州厦门福州宁波上海（广厦福宁上）分布在东南沿海便于英国商品进入中国市场。", "no": "五口通商：广州厦门福州宁波上海（广厦福宁上）！都位于东南沿海。"},
+    {"q": "《马关条约》割让领土不包括什么？", "opts": ["台湾", "澎湖列岛", "辽东半岛（后赎回）", "香港"], "ans": 3, "ok": "《马关条约》（1895年）割让辽东半岛台湾澎湖列岛给日本。割香港是《南京条约》（1842年）内容。辽东半岛因三国干涉还辽后赎回。", "no": "割香港是《南京条约》不是《马关条约》！《马关条约》割台湾澎湖列岛和辽东半岛（后赎回）。"},
+    {"q": "林则徐为何叫睁眼看世界第一人？", "opts": ["发明望远镜", "组织翻译西方书籍报刊了解世界形势主张学习西方长处", "去过很多国家留学", "写了介绍世界的书"], "ans": 1, "ok": "林则徐在广州禁烟期间组织翻译西方书报（如《四洲志》）主动了解西方国家情况主张师夷长技以制夷是近代开眼看世界第一人。", "no": "因林则徐最早主动了解西方！组织翻译西书西报编纂《四洲志》介绍世界各国情况。"},
+    {"q": "《辛丑条约》对中国社会的影响？", "opts": ["中国开始沦为半殖民地", "中国完全沦为半殖民地半封建社会", "中国取得独立", "影响不大"], "ans": 1, "ok": "1901年《辛丑条约》赔款4.5亿两白银允许外国驻军北京划定使馆区等使中国完全沦为半殖民地半封建社会。", "no": "影响：中国完全沦为半殖民地半封建社会！清政府彻底变成帝国主义统治中国的工具。"},
+    {"q": "甲午战争后列强掀起了什么？", "opts": ["帮助中国发展", "瓜分中国狂潮", "与中国建交", "向中国学习"], "ans": 1, "ok": "甲午战争中国惨败后列强掀起瓜分中国狂潮：德占胶州湾俄租旅顺大连英租威海卫新界法租广州湾。民族危机空前严重。", "no": "甲午战争后列强掀起瓜分中国狂潮！各国强占租借地划分势力范围中国面临被瓜分危机。"},
+    {"q": "《天朝田亩制度》核心内容是什么？", "opts": ["发展资本主义", "平分土地凡天下田天下人同耕", "发展工业", "建立民主制度"], "ans": 1, "ok": "《天朝田亩制度》是太平天国纲领提出平分土地凡天下田天下人同耕反映农民对土地渴望。但具有空想性未能真正实行。", "no": "核心内容：平分土地凡天下田天下人同耕！是农民平均主义思想体现但因过于理想化未能实施。"},
+    {"q": "天京事变对太平天国影响？", "opts": ["增强实力", "太平天国由盛转衰转折点领导层严重分裂", "没有影响", "使太平天国立即失败"], "ans": 1, "ok": "1856年天京事变东王杨秀清被杀北王韦昌辉被杀翼王石达开出走领导层严重分裂太平天国从此由盛转衰。", "no": "天京事变是太平天国由盛转衰转折点！领导层互相残杀导致严重分裂此后再也没有恢复战斗力。"},
+    {"q": "台湾被割后台湾人民如何反应？", "opts": ["毫无反应", "丘逢甲刘永福领导台湾人民武装抵抗日本占领", "欢迎日本统治", "立即逃离台湾"], "ans": 1, "ok": "《马关条约》割台消息传来台湾人民义愤填膺丘逢甲刘永福领导台湾人民进行武装抗日斗争展现中华民族爱国精神。", "no": "台湾人民武装抵抗日本占领！丘逢甲刘永福领导抗日义勇军展现不屈不挠的爱国精神。"},
+    {"q": "中国近代史以什么事件为开端？", "opts": ["明朝灭亡", "鸦片战争（1840年）", "辛亥革命", "五四运动"], "ans": 1, "ok": "鸦片战争（1840—1842年）是中国近代史的开端中国由此开始沦为半殖民地半封建社会社会性质发生根本变化。", "no": "鸦片战争是中国近代史开端！从此中国由封建社会变为半殖民地半封建社会。"},
+    {"q": "北洋水师在哪场战争中覆灭？", "opts": ["鸦片战争", "第二次鸦片战争", "甲午战争（1894—1895年）", "八国联军战争"], "ans": 2, "ok": "甲午战争黄海海战中北洋舰队损失惨重威海卫之战北洋水师全军覆没。洋务运动多年成果毁于一旦。", "no": "北洋水师覆灭于甲午战争！黄海海战邓世昌等壮烈牺牲威海卫之战全军覆没标志洋务运动失败。"},
+    {"q": "林则徐名言体现了什么？", "opts": ["消极避世", "以国家利益为重不计个人得失的爱国精神", "追求享乐", "无所谓"], "ans": 1, "ok": "林则徐在发配新疆伊犁时写下苟利国家生死以岂因祸福避趋之表达即使个人遭遇不公只要对国家有利仍然全力以赴的崇高爱国情怀。", "no": "体现以国家利益为重的爱国精神！即使被发配也不后悔虎门销烟的壮举。"},
+    {"q": "《天津条约》和《北京条约》共同影响？", "opts": ["中国开始开放", "半殖民地化程度进一步加深", "中国获得发展", "中国恢复主权"], "ans": 1, "ok": "第二次鸦片战争后《天津条约》（1858）和《北京条约》（1860）进一步开放口岸允许公使驻京割让九龙等半殖民地化进一步加深。", "no": "使半殖民地化进一步加深！外国公使驻京增开通商口岸割地赔款允许传教等。"}
+  ]
+},
+
+// ─────────────────────────────────
+8: {
+  knowledge: [
+    {
+      title:"洋务运动", sub:"19世纪60—90年代",
+      tags:[["自强","red"],["求富","gold"],["中体西用","jade"]],
+      points:[
+        ["🏭","<strong>洋务运动</strong>（19世纪60—90年代）：清朝官僚（曾国藩、李鸿章、左宗棠）学习西方科技。"],
+        ["⚙️","<strong>内容</strong>：<span class='red'>自强</span>（军工企业：江南制造总局、福州船政局）→<span class='gold'>求富</span>（民用企业：轮船招商局、汉阳铁厂）。"],
+        ["🎓","<strong>新式教育</strong>：创办京师同文馆，培养外语人才，派遣留学生出国。"],
+        ["❌","<strong>失败</strong>：甲午战争的惨败宣告洋务运动失败。根本原因：只学技术，不改变封建制度（<span class='red'>中体西用</span>）。"],
+      ],
+      tip:"洋务运动失败的根本原因：中体西用——只引进西方技术，不改变封建政治制度，治标不治本！"
+    },
+    {
+      title:"戊戌变法", sub:"1898年",
+      tags:[["百日维新","red"],["康有为","gold"],["变法失败","jade"]],
+      points:[
+        ["📝","<strong>背景</strong>：甲午战败，民族危机加深，康有为、梁启超发起公车上书（1895年）。"],
+        ["📜","<strong>百日维新</strong>（1898年6—9月）：光绪帝颁布一系列变法诏令：发展工商业、改革教育（废八股）、训练新军等。"],
+        ["💥","<strong>戊戌政变</strong>：慈禧太后发动政变，囚禁光绪帝，杀戊戌六君子（谭嗣同等），变法失败。"],
+        ["💡","<strong>失败原因</strong>：资产阶级力量弱小，脱离群众；变法激进；封建顽固势力强大。"],
+      ],
+      mnemonic:"公车上书救国难，百日维新颁新法\n慈禧政变六君子，维新失败留遗憾",
+      tip:"谭嗣同名言：各国变法，无不从流血而成，今中国未闻有因变法而流血者，此国之所以不昌也。慷慨就义！"
+    },
+    {
+      title:"辛亥革命", sub:"1911年",
+      tags:[["三民主义","red"],["武昌起义","gold"],["中华民国","jade"],["封建帝制终结","sky"]],
+      points:[
+        ["🌟","<strong>孙中山</strong>：提出三民主义（民族·民权·民生），1905年成立中国同盟会。"],
+        ["🔫","<strong>武昌起义</strong>（1911年10月10日）：湖北新军起义成功，各省纷纷响应，清朝土崩瓦解。"],
+        ["🏛️","<strong>中华民国成立</strong>（1912年1月1日）：孙中山就任临时大总统，定都南京，颁布《中华民国临时约法》。"],
+        ["❌","<strong>袁世凯窃权</strong>：孙中山被迫让位，袁世凯就任大总统，辛亥革命果实被窃取。"],
+        ["⭐","<strong>历史意义</strong>：<span class='red'>推翻了清朝，结束了两千多年的封建君主专制制度</span>，建立了共和国，具有划时代意义！"],
+      ],
+      mnemonic:"三民主义孙中山，武昌起义推帝制\n民国成立新纪元，袁世凯来窃果实",
+      tip:"辛亥革命最伟大的意义：推翻封建君主专制制度，结束了两千多年的帝制！这是中国历史上的伟大转折。"
+    }
+  ],
+  chars: [
+    {e:"🌟",n:"孙中山",t:"革命先行者（1866—1925年）",
+     badge:"国父",bc:"#e74c3c",
+     body:"广东香山人，中国民主革命的先行者。<br>主要贡献：<br>• 提出三民主义（民族·民权·民生），是辛亥革命的指导思想<br>• 1905年成立中国同盟会，领导多次武装起义<br>• 领导辛亥革命，推翻清朝，建立中华民国<br>• 晚年接受中共帮助，实现国共合作（联俄·联共·扶助农工）<br><br>名言：革命尚未成功，同志仍须努力<br>💡 孙中山是中国近代民主革命的伟大先行者，被誉为国父。"},
+    {e:"✊",n:"谭嗣同",t:"维新志士（1865—1898年）",
+     badge:"戊戌六君子",bc:"#d4a017",
+     body:"湖南浏阳人，戊戌变法的重要参与者。<br>• 积极参与百日维新，推动变法<br>• 政变后拒绝出逃，慷慨就义<br>• 临刑前留下：<br>有心杀贼，无力回天；死得其所，快哉快哉！<br><br>著作：《仁学》，吸收西方思想，批判封建专制。<br>💡 谭嗣同的牺牲精神，激励了后来的革命者，推动了中国近代民主革命的发展。"},
+    {e:"📝",n:"康有为",t:"维新领袖（1858—1927年）",
+     badge:"变法领袖",bc:"#5dade2",
+     body:"广东南海人，戊戌变法的主要推动者。<br>• 1895年发起公车上书，要求变法图强<br>• 撰写《新学伪经考》《孔子改制考》，为变法提供理论依据<br>• 1898年主持百日维新<br>• 变法失败后流亡海外16年<br>• 晚年思想保守，反对革命<br><br>💡 康有为是近代中国维新变法思想的集大成者，但其思想从激进转向保守的过程也反映了时代的复杂性。"},
+    {e:"⚔️",n:"袁世凯",t:"北洋军阀首领（1859—1916年）",
+     badge:"窃国大盗",bc:"#e74c3c",
+     body:"河南项城人，晚清至民国初年的重要政治人物。<br>• 天津小站练兵，建立北洋新军<br>• 逼迫清帝退位，促成清朝终结<br>• 窃取辛亥革命果实，就任中华民国大总统<br>• 1915年称帝（洪宪帝制），遭全国反对，83天后被迫取消<br>• 1916年在众叛亲离中病逝<br><br>💡 袁世凯复辟帝制的失败说明：民主共和的观念已深入人心，历史潮流不可逆转。"},
+  ],
+  quiz: [
+    {"q": "洋务运动失败的根本原因是什么？", "opts": ["资金不足", "只学西方技术不改变封建制度中体西用", "人才缺乏", "西方国家阻挠"], "ans": 1, "ok": "中体西用是洋务运动的指导思想也是其失败的根本原因。只引进技术维护封建制度无法从根本上改变中国落后的局面。", "no": "根本原因：中体西用！只学习西方器物技术不改变封建政治制度是洋务运动的本质缺陷。"},
+    {"q": "辛亥革命最伟大的历史意义？", "opts": ["使中国走上社会主义道路", "推翻清朝结束两千多年封建君主专制制度", "彻底完成反帝反封建任务", "实现民族独立"], "ans": 1, "ok": "辛亥革命最伟大意义：推翻清王朝结束在中国延续两千多年的封建君主专制制度建立共和国是划时代的历史转折！", "no": "最伟大意义：结束两千多年封建君主专制！但没有完成反帝反封建任务也没有实现真正民族独立。"},
+    {"q": "孙中山三民主义核心内容？", "opts": ["自强求富图强", "民族·民权·民生", "联俄联共扶助农工", "驱除鞑虏恢复中华"], "ans": 1, "ok": "三民主义：民族主义（推翻清朝民族独立）民权主义（建立民主共和国）民生主义（平均地权）是辛亥革命指导思想。", "no": "三民主义：民族民权民生！这是孙中山领导辛亥革命的理论纲领。"},
+    {"q": "戊戌变法失败的直接原因是什么？", "opts": ["变法内容太少", "慈禧太后发动政变囚禁光绪帝", "外国势力干涉", "民众反对变法"], "ans": 1, "ok": "1898年9月慈禧发动戊戌政变囚禁光绪帝杀害戊戌六君子废除变法法令变法仅持续103天即告失败。", "no": "直接原因是慈禧太后发动政变！变法触动顽固派利益慈禧发动政变镇压但根本原因是资产阶级力量弱小。"},
+    {"q": "洋务运动从自强变为求富说明什么？", "opts": ["认识到军事工业需要民用工业支持", "放弃军事建设", "只追求经济利益", "外国要求转变方向"], "ans": 0, "ok": "洋务派认识到军事工业需要资金原料燃料支持必须发展民用工业来支撑军事建设。从自强到求富体现认识深化。", "no": "说明认识到军事工业需要民用工业支持！办军事工业后发现缺资金原料要办民用企业赚钱养军工。"},
+    {"q": "公车上书的背景和意义是什么？", "opts": ["鸦片战争后要求开放", "甲午战败后康梁联合举人上书要求变法图强", "辛亥革命后民主运动", "洋务运动时期技术讨论"], "ans": 1, "ok": "1895年《马关条约》签订消息传来康有为梁启超联合在京会试举人上书光绪帝反对签约要求变法图强。标志维新思潮发展为政治运动。", "no": "公车上书背景：甲午战败《马关条约》签订！康梁联合举人上书要求拒签和约变法图强。"},
+    {"q": "戊戌六君子中谁愿为变法流血牺牲？", "opts": ["康有为", "梁启超", "谭嗣同", "光绪帝"], "ans": 2, "ok": "谭嗣同在政变后拒绝出逃说各国变法无不从流血而成今中国未闻有因变法而流血者此国之所以不昌也。慷慨就义激励后来革命者。", "no": "是谭嗣同！戊戌政变后他本有机会逃走但选择就义。他的牺牲精神成为中国近代改革和革命象征。"},
+    {"q": "辛亥革命首先在哪里爆发？", "opts": ["北京", "南京", "武昌（1911年10月10日）", "广州"], "ans": 2, "ok": "1911年10月10日湖北新军中革命党人在武昌发动起义成功各省纷纷响应清朝土崩瓦解。武昌起义是辛亥革命首义。", "no": "辛亥革命首先在武昌爆发！1911年10月10日（双十节）湖北新军起义成功各省相继响应。"},
+    {"q": "《临时约法》的性质是什么？", "opts": ["封建法典", "中国第一部资产阶级共和国性质宪法", "社会主义宪法", "专制法律"], "ans": 1, "ok": "1912年孙中山颁布《中华民国临时约法》确立主权在民三权分立责任内阁制是中国第一部资产阶级共和国性质宪法。", "no": "《临时约法》是第一部资产阶级共和国性质宪法！规定主权在民和三权分立具有反封建专制进步意义。"},
+    {"q": "袁世凯复辟帝制失败说明什么？", "opts": ["帝制还很稳固", "民主共和观念已深入人心", "人民支持复辟", "袁世凯能力不足"], "ans": 1, "ok": "1915年末袁世凯称帝遭全国人民强烈反对护国战争爆发83天后被迫取消帝制。说明辛亥革命后民主共和观念已深入人心。", "no": "说明民主共和观念已深入人心！袁世凯称帝遭举国反对83天即取消。"},
+    {"q": "洋务运动军事工业代表有哪些？", "opts": ["汉阳铁厂湖北织布局", "江南制造总局福州船政局", "轮船招商局开平煤矿", "京师同文馆"], "ans": 1, "ok": "洋务运动前期以自强为口号创办军事工业：曾国藩李鸿章办江南制造总局（最大）左宗棠办福州船政局（造船）。", "no": "军事工业代表：江南制造总局福州船政局！注意区分：军事工业自强民用工业求富。"},
+    {"q": "洋务运动民用企业代表有哪些？", "opts": ["江南制造总局", "轮船招商局汉阳铁厂", "福州船政局", "京师同文馆"], "ans": 1, "ok": "洋务运动后期以求富为口号创办民用企业：李鸿章办轮船招商局（航运）张之洞办汉阳铁厂（钢铁）。", "no": "民用企业代表：轮船招商局汉阳铁厂！军事工业自强→民用工业求富→赚钱养军工。"},
+    {"q": "袁世凯为何能窃取革命果实？", "opts": ["袁世凯是革命党人", "帝国主义支持手握北洋军革命派力量弱小且妥协", "人民支持袁世凯", "孙中山自愿让位"], "ans": 1, "ok": "袁世凯得帝国主义和封建势力支持掌握北洋新军；资产阶级革命派力量弱小为换取清帝退位被迫将总统位让给袁世凯。", "no": "袁世凯能窃权因：帝国主义支持+北洋军+革命派力量弱小且妥协！孙中山被迫让位换取清帝退位。"},
+    {"q": "中国同盟会成立于哪年？革命纲领？", "opts": ["1895年驱除鞑虏", "1905年驱除鞑虏恢复中华创立民国平均地权", "1911年三民主义", "1898年变法图强"], "ans": 1, "ok": "1905年孙中山在东京成立中国同盟会（第一个全国性资产阶级革命政党）革命纲领十六字后概括为三民主义。", "no": "1905年成立！十六字纲领：驱除鞑虏恢复中华创立民国平均地权→后发展为三民主义。"},
+    {"q": "京师同文馆是什么性质机构？", "opts": ["军事机构", "中国近代第一所官办外语学校", "大学", "图书馆"], "ans": 1, "ok": "洋务运动时期创办京师同文馆是中国近代第一所官办外语学校培养翻译和外交人才是中国近代新式教育的开端。", "no": "京师同文馆是近代第一所官办外语学校！培养翻译外交人才标志中国近代新式教育起步。"},
+    {"q": "洋务运动中最大新式海军是哪支？", "opts": ["福建水师", "广东水师", "北洋水师（北洋舰队）", "南洋水师"], "ans": 2, "ok": "北洋水师是洋务运动中建立的最大新式海军1888年成军时号称亚洲第一世界第六。但在甲午战争中全军覆没。", "no": "北洋水师规模最大！成军时为亚洲最强舰队但甲午战争全军覆没标志洋务运动彻底失败。"},
+    {"q": "辛亥革命未完成的任务由谁完成？", "opts": ["北洋军阀", "国民党", "中国共产党领导的新民主主义革命", "外国势力"], "ans": 2, "ok": "辛亥革命没有完成反帝反封建根本任务这一任务最终由中国共产党领导的新民主主义革命（1919—1949年）完成。", "no": "由中共领导的新民主主义革命完成！辛亥革命有伟大意义但未能彻底改变中国半殖民地半封建社会性质。"},
+    {"q": "清末新政与戊戌变法有何异同？", "opts": ["完全相同", "内容类似但清末新政是清政府为维护统治被迫推行", "完全不同", "清末新政更激进"], "ans": 1, "ok": "清末新政（1901—1911年）内容（废科举练新军发展工商业等）与戊戌变法类似但推行者是慈禧和清政府目的维护统治时机已晚。", "no": "内容类似但推行者不同！戊戌变法失败后慈禧后来也推行类似改革但时机已失清政府已失民心。"}
+  ]
+},
+
+// ─────────────────────────────────
+9: {
+  knowledge: [
+    {
+      title:"五四运动与中共成立", sub:"1919年—1921年",
+      tags:[["五四运动","red"],["新文化运动","gold"],["中共成立","jade"]],
+      points:[
+        ["📢","<strong>新文化运动</strong>（1915年起）：陈独秀、李大钊、胡适、鲁迅，提倡民主与科学，批判儒家思想。"],
+        ["✊","<strong>五四运动</strong>（1919年5月4日）：巴黎和会外交失败引发，北京学生游行，工人阶级登上历史舞台。口号：外争主权，内除国贼。"],
+        ["🚩","<strong>中国共产党成立</strong>（1921年7月）：上海一大，毛泽东、李大钊等参加，中国革命从此焕然一新。"],
+        ["🤝","<strong>国共第一次合作</strong>（1924年）：孙中山联俄联共扶助农工，国共合作推动国民革命。"],
+      ],
+      mnemonic:"五四运动学工联，外争主权内除贼\n中共成立一大开，国共合作展新机",
+      tip:"五四运动是中国新民主主义革命的开端！工人阶级作为独立政治力量登上历史舞台，是五四运动区别于以往运动的关键。"
+    },
+    {
+      title:"国共关系与抗日战争", sub:"1927年—1945年",
+      tags:[["国共合作","jade"],["长征","red"],["抗日战争","gold"],["民族精神","sky"]],
+      points:[
+        ["💥","<strong>国共分裂</strong>（1927年）：四一二政变（蒋介石）、七一五政变（汪精卫），第一次国共合作破裂。"],
+        ["🚩","<strong>南昌起义</strong>（1927年8月1日）：中国共产党独立领导武装革命的开端，八一建军节由来。"],
+        ["🏔️","<strong>长征</strong>（1934—1936年）：红军被迫战略转移，二万五千里，遵义会议（1935年）确立毛泽东领导地位。"],
+        ["⚔️","<strong>抗日战争</strong>（1937—1945年）：七七事变后全面抗战，国共第二次合作，正面战场（国民党）+敌后战场（共产党）。"],
+        ["🌟","<strong>抗战胜利</strong>（1945年8月15日）：日本宣布无条件投降，抗战胜利，中国收复台湾。"],
+      ],
+      mnemonic:"南昌起义建军节，遵义会议定领袖\n七七事变全面战，国共合作抗日寇",
+      tip:"遵义会议是中国共产党历史上的生死攸关的转折点！确立了毛泽东的领导地位，挽救了党和红军。"
+    },
+    {
+      title:"解放战争", sub:"1945年—1949年",
+      tags:[["重庆谈判","gold"],["三大战役","red"],["渡江战役","jade"],["新中国成立","sky"]],
+      points:[
+        ["🕊️","<strong>重庆谈判</strong>（1945年8—10月）：毛泽东赴重庆与蒋介石谈判，签订《双十协定》，但国民党很快撕毁协议。"],
+        ["⚔️","<strong>三大战役</strong>（1948—1949年）：辽沈战役、淮海战役、平津战役，共歼灭国民党主力150多万人，奠定全国胜利基础。"],
+        ["🚢","<strong>渡江战役</strong>（1949年4月）：人民解放军跨过长江，占领南京（4月23日），国民党政权覆灭。"],
+        ["🌟","<strong>新中国成立</strong>：1949年10月1日，开国大典，中华人民共和国成立。"],
+      ],
+      mnemonic:"重庆谈判双十签，三大战役定乾坤\n渡江占领南京城，开国大典新纪元",
+      tip:"三大战役是国共内战的转折点！辽沈战役（东北解放）→淮海战役（长江以北解放）→平津战役（华北解放），国民党的失败已不可避免。"
+    }
+  ],
+  chars: [
+    {e:"🌟",n:"毛泽东",t:"革命领袖（1893—1976年）",
+     badge:"开国领袖",bc:"#e74c3c",
+     body:"湖南韶山人。<br>主要贡献（革命时期）：<br>• 参加中共一大，是党的创始人之一<br>• 创立井冈山革命根据地，开辟农村包围城市的道路<br>• 长征途中，遵义会议确立其领导地位<br>• 领导抗日战争、解放战争，最终取得胜利<br>• 1949年10月1日宣布中华人民共和国成立<br><br>理论贡献：毛泽东思想——马克思主义与中国实际相结合的产物。<br>💡 毛泽东是中国共产党、中国人民解放军和中华人民共和国的主要缔造者。"},
+    {e:"✊",n:"周恩来",t:"革命家·外交家（1898—1976年）",
+     badge:"人民的好总理",bc:"#2ecc71",
+     body:"江苏淮安人。<br>• 参与领导南昌起义（1927年）<br>• 遵义会议，支持毛泽东的正确路线<br>• 抗战期间主持国共谈判<br>• 解放后担任国务院总理长达26年<br>• 主持外交，1971年恢复联合国席位，1972年中美关系正常化<br><br>💡 周恩来以无私奉献、鞠躬尽瘁著称，是中华人民共和国外交事业的奠基人。"},
+    {e:"📖",n:"鲁迅",t:"文学家·思想家（1881—1936年）",
+     badge:"民族魂",bc:"#d4a017",
+     body:"原名周树人，浙江绍兴人。<br>文学贡献：<br>• 中国现代文学的奠基人<br>• 代表作：《狂人日记》（中国第一篇白话小说）、《阿Q正传》<br>• 以文学为武器批判封建礼教和国民劣根性<br>• 新文化运动的主将，白话文运动的重要推动者<br><br>名言：横眉冷对千夫指，俯首甘为孺子牛<br>💡 鲁迅被毛泽东誉为中国文化革命的主将，其作品至今仍有深刻的社会意义。"},
+  ],
+  quiz: [
+    {"q": "五四运动为何是新民主主义革命开端？", "opts": ["学生参与运动", "工人阶级作为独立政治力量登上历史舞台", "运动取得完全胜利", "推翻北洋军阀统治"], "ans": 1, "ok": "五四运动中工人阶级作为独立政治力量登上历史舞台这是区别于旧民主主义革命的关键标志新民主主义革命的开端。", "no": "关键是工人阶级登上历史舞台！五四后期上海工人罢工成为转折点无产阶级成为革命主力。"},
+    {"q": "遵义会议最重要意义是什么？", "opts": ["决定长征路线", "确立毛泽东领导地位是党的历史转折点", "宣告长征结束", "决定抗日统一战线"], "ans": 1, "ok": "遵义会议在极端危急情况下纠正博古等人左倾错误确立毛泽东领导地位挽救了党红军和中国革命是生死攸关转折点！", "no": "最重要意义：确立毛泽东领导地位成历史转折点！在最危急时刻纠正错误路线挽救党和红军。"},
+    {"q": "抗日战争中国共两党分别负责什么战场？", "opts": ["国共都负责正面", "国民党正面战场共产党敌后战场", "共产党正面国民党敌后", "两党各自为战"], "ans": 1, "ok": "国民党军队主要在正面战场（如淞沪会战台儿庄战役）共产党开辟敌后战场（平型关大捷百团大战）两者相互配合共同抗日。", "no": "国民党负责正面战场共产党开辟敌后战场！两个战场相互配合都是抗战胜利重要力量。"},
+    {"q": "农村包围城市道路的关键是什么？", "opts": ["先占领大城市", "建立农村革命根据地农村包围城市武装夺取政权", "同时进攻城市和农村", "依靠外国援助"], "ans": 1, "ok": "毛泽东在井冈山创立第一个农村革命根据地提出农村包围城市武装夺取政权是马克思主义中国化重要成果。", "no": "关键是建立农村革命根据地农村包围城市！毛泽东根据中国国情开创与俄国革命不同的独特道路。"},
+    {"q": "三大战役中最先打响的是哪场？", "opts": ["淮海战役", "平津战役", "辽沈战役", "渡江战役"], "ans": 2, "ok": "三大战役按时间：辽沈战役（1948年9—11月解放东北）→淮海战役（1948年11月—1949年1月）→平津战役。", "no": "最先打响的是辽沈战役！从东北开始依次辽沈→淮海→平津共歼国民党主力150多万人。"},
+    {"q": "新文化运动的口号是什么？", "opts": ["自强求富", "民主与科学（德先生与赛先生）", "驱除鞑虏恢复中华", "打倒日本帝国主义"], "ans": 1, "ok": "新文化运动（1915年起）由陈独秀李大钊胡适鲁迅领导提倡民主与科学（德先生和赛先生）批判封建思想是思想解放运动。", "no": "新文化运动口号：民主与科学（德先生和赛先生）！中国近代史上重要思想启蒙和解放运动。"},
+    {"q": "中共成立时间和地点？", "opts": ["1919年北京", "1921年7月上海（后转移嘉兴南湖）", "1927年南昌", "1935年遵义"], "ans": 1, "ok": "1921年7月中共一大在上海召开（最后一天转移浙江嘉兴南湖游船）毛泽东等参加标志中共正式成立中国革命焕然一新。", "no": "1921年7月上海（后转移嘉兴南湖）！中共一大召开标志中共正式成立是中国历史上开天辟地的大事。"},
+    {"q": "南昌起义意义是什么？", "opts": ["推翻国民党统治", "中共独立领导武装革命开端八一建军节由来", "结束抗日战争", "完成长征"], "ans": 1, "ok": "1927年8月1日南昌起义是中共独立领导武装革命开始打响武装反抗国民党反动统治第一枪。8月1日后来被定为建军节。", "no": "南昌起义意义：中共独立领导武装革命开端！打响武装反抗国民党第一枪8月1日是建军节。"},
+    {"q": "长征中哪次会议确立毛泽东领导地位？", "opts": ["中共一大", "八七会议", "遵义会议（1935年）", "中共七大"], "ans": 2, "ok": "1935年长征途中遵义会议纠正博古等左倾错误确立毛泽东在党和红军中领导地位成为中共历史生死攸关转折点。", "no": "是遵义会议！1935年长征途中召开确立毛泽东领导地位是中共从幼年走向成熟标志。"},
+    {"q": "七七事变标志着什么？", "opts": ["抗日战争结束", "全面抗日战争开始", "国共合作开始", "二战结束"], "ans": 1, "ok": "1937年7月7日日军进攻卢沟桥中国守军奋起抵抗标志着全面抗日战争开始。此后国共第二次合作建立抗日民族统一战线。", "no": "七七事变标志全面抗日战争开始！1937年7月7日日军进攻北平卢沟桥全面抗战爆发。"},
+    {"q": "四一二和七一五政变意味什么？", "opts": ["国共合作加强", "第一次国共合作破裂国民党开始屠杀共产党员", "抗日战争开始", "北伐战争开始"], "ans": 1, "ok": "1927年蒋介石发动四一二政变汪精卫发动七一五政变大肆屠杀共产党员和革命群众第一次国共合作完全破裂。", "no": "意味第一次国共合作破裂！蒋介石和汪精卫先后发动政变屠杀共产党人中共被迫走向武装革命道路。"},
+    {"q": "抗战胜利的历史意义是什么？", "opts": ["只是一个小胜利", "近百年来第一次取得完全胜利的反侵略战争", "对二战没有贡献", "意义不大"], "ans": 1, "ok": "抗日战争是近代以来中国人民反抗外来侵略第一次取得完全胜利的民族解放战争洗雪百年民族耻辱中国收复台湾国际地位大幅提高。", "no": "是近百年来第一次取得完全胜利的反侵略战争！洗雪百年耻辱收复台湾中国成联合国安理会常任理事国。"},
+    {"q": "九一八事变后国民党采取什么政策？", "opts": ["立即全面反击", "不抵抗政策导致东北迅速沦陷", "与日本结盟", "宣布中立"], "ans": 1, "ok": "1931年九一八事变后蒋介石国民党政府采取不抵抗政策张学良东北军奉命撤回关内东北三省迅速沦陷于日本之手。", "no": "国民党采取不抵抗政策！九一八事变后东北军奉命不抵抗东北迅速沦陷。"},
+    {"q": "重庆谈判结果是什么？", "opts": ["实现永久和平", "签订《双十协定》但国民党很快撕毁协议发动内战", "共产党同意放弃武装", "国民党同意实行社会主义"], "ans": 1, "ok": "1945年8—10月毛泽东赴重庆与蒋介石谈判签订《双十协定》同意和平建国。但国民党很快撕毁协议1946年发动全面内战。", "no": "签订《双十协定》但国民党很快撕毁！重庆谈判是抗战胜利后最重要政治谈判但未阻止内战。"},
+    {"q": "井冈山革命根据地创建意义？", "opts": ["只是一个小根据地", "点燃工农武装割据星星之火开辟农村包围城市正确道路", "没有多大意义", "失败了"], "ans": 1, "ok": "1927年毛泽东创建井冈山革命根据地点燃工农武装割据星星之火开辟农村包围城市武装夺取政权的中国革命正确道路。", "no": "意义：点燃工农武装割据星星之火！中国第一个农村革命根据地找到农村包围城市正确道路。"},
+    {"q": "新民主主义革命总路线是什么？", "opts": ["资产阶级领导的民主革命", "无产阶级领导人民大众反帝反封建反官僚资本主义革命", "农民领导革命", "知识分子领导革命"], "ans": 1, "ok": "新民主主义革命是无产阶级（通过共产党）领导的人民大众的反帝反封建反官僚资本主义的革命是毛泽东思想重要内容。", "no": "总路线：无产阶级领导人民大众反帝反封建反官僚资本主义！三者简称三座大山是革命对象。"},
+    {"q": "鲁迅在中国现代文学中的地位？", "opts": ["一位普通作家", "中国现代文学奠基人《狂人日记》是首篇白话小说", "只是一位翻译家", "晚清遗老"], "ans": 1, "ok": "鲁迅（周树人）是中国现代文学奠基人1918年发表《狂人日记》（首篇白话小说）代表作《阿Q正传》《呐喊》等新文化运动主要参与者。", "no": "鲁迅是中国现代文学奠基人！《狂人日记》首篇白话小说深刻批判封建礼教和国民劣根性。"},
+    {"q": "国共两次合作分别以什么为目标？", "opts": ["没有区别", "第一次：国民革命/北伐；第二次：抗日", "第一次更成功", "第二次更成功"], "ans": 1, "ok": "第一次国共合作（1924—1927年）以国民革命和北伐为目标后因国民党叛变破裂。第二次（1937—1945年）以抗日为目标形成统一战线。", "no": "第一次合作目的：国民革命北伐；第二次合作目的：抗日。两次合作目标背景结果都不同。"}
+  ]
+},
+
+// ─────────────────────────────────
+10: {
+  knowledge: [
+    {
+      title:"中华人民共和国成立", sub:"1949年—1956年",
+      tags:[["开国大典","red"],["土地改革","gold"],["三大改造","jade"],["一五计划","sky"]],
+      points:[
+        ["🌟","<strong>开国大典</strong>（1949年10月1日）：毛泽东宣布中华人民共和国成立，中国人民从此站起来了！"],
+        ["🌾","<strong>土地改革</strong>（1950—1952年）：废除封建地主土地所有制，农民分得土地，耕者有其田。"],
+        ["🏭","<strong>一五计划</strong>（1953—1957年）：优先发展重工业，苏联援助，156个重点项目（鞍山钢铁、长春汽车等）。"],
+        ["🔄","<strong>三大改造</strong>（1953—1956年）：对农业（合作化）、手工业（合作化）、资本主义工商业（公私合营）的社会主义改造，<span class='red'>社会主义制度基本建立</span>。"],
+      ],
+      mnemonic:"开国大典站起来，土改农民得土地\n一五计划重工业，三大改造社主立",
+      tip:"三大改造完成（1956年）是社会主义制度在中国基本建立的标志，是中国历史上的伟大转变！"
+    },
+    {
+      title:"社会主义建设的探索", sub:"1956年—1978年",
+      tags:[["大跃进","red"],["文化大革命","gold"],["改革开放","jade"]],
+      points:[
+        ["⚠️","<strong>大跃进</strong>（1958年）：高指标、浮夸风，脱离实际，加上自然灾害，造成严重经济困难。"],
+        ["💥","<strong>文化大革命</strong>（1966—1976年）：政治运动扩大化，严重破坏了社会主义建设，是建国以来最严重的挫折。"],
+        ["🌟","<strong>改革开放</strong>（1978年十一届三中全会）：以经济建设为中心，实行改革开放，是中国当代最重大的历史决策。"],
+        ["📈","<strong>改革开放成就</strong>：1992年确立社会主义市场经济体制，经济持续高速增长，综合国力显著增强。"],
+        ["🌏","<strong>一国两制</strong>：1997年香港回归，1999年澳门回归，一国两制的伟大创举得以实现。"],
+      ],
+      mnemonic:"三中全会改革开，经济建设为中心\n香港澳门相继归，一国两制创新篇",
+      tip:"十一届三中全会（1978年）是中国现代史上的伟大转折点，开启了改革开放的新时代！这是高考必考的重大历史事件。"
+    },
+    {
+      title:"中国特色社会主义新时代", sub:"2012年至今",
+      tags:[["中国梦","red"],["一带一路","gold"],["脱贫攻坚","jade"],["民族复兴","sky"]],
+      points:[
+        ["🌟","<strong>中国梦</strong>（2012年提出）：实现中华民族伟大复兴的中国梦——国家富强、民族振兴、人民幸福。"],
+        ["🛣️","<strong>一带一路</strong>（2013年提出）：丝绸之路经济带+21世纪海上丝绸之路，推动构建人类命运共同体。"],
+        ["🤝","<strong>脱贫攻坚</strong>：2020年全面建成小康社会，近1亿农村贫困人口全部脱贫，创造了人类减贫史上的奇迹。"],
+        ["📈","<strong>新发展理念</strong>：创新、协调、绿色、开放、共享。中国经济转向高质量发展阶段。"],
+        ["🌏","<strong>大国外交</strong>：积极参与全球治理，推动构建新型国际关系，贡献中国智慧和中国方案。"],
+      ],
+      mnemonic:"伟大复兴中国梦，一带一路连世界\n脱贫攻坚全面胜，民族复兴新时代",
+      tip:"全面建成小康社会（2020年）是中国发展史上的里程碑，脱贫攻坚决战决胜体现了中国特色社会主义的制度优势！"
+    }
+  ],
+  chars: [
+    {e:"📈",n:"邓小平",t:"改革开放总设计师（1904—1997年）",
+     badge:"改革开放",bc:"#d4a017",
+     body:"四川广安人，中国改革开放的总设计师。<br>主要贡献：<br>• 主持1978年十一届三中全会，开启改革开放<br>• 提出一个中心（经济建设）、两个基本点<br>• 提出一国两制，实现香港、澳门回归<br>• 南巡讲话（1992年），推动改革深入发展<br>• 创立邓小平理论——马克思主义与中国改革实际相结合<br><br>名言：不管黑猫白猫，能抓到老鼠就是好猫<br>💡 邓小平开创的改革开放道路，使中国发生了翻天覆地的变化，是中国现代史上最重要的人物之一。"},
+  ],
+  quiz: [
+    {"q": "新中国成立的历史意义正确的是？", "opts": ["完成社会主义改造", "中国人民站起来了进入新民主主义向社会主义过渡时期", "立即实现现代化", "彻底消灭封建残余"], "ans": 1, "ok": "1949年10月1日中华人民共和国成立标志中国人民从此站起来中国进入从新民主主义向社会主义过渡的历史新时期。", "no": "新中国成立意义：中国人民站起来进入新民主主义向社会主义过渡时期。社会主义改造完成在1956年。"},
+    {"q": "1978年十一届三中全会最重要意义？", "opts": ["制定一五计划", "做出改革开放历史性决策是当代最重大转折点", "宣告文革结束", "确立社会主义市场经济体制"], "ans": 1, "ok": "十一届三中全会（1978年）做出实行改革开放历史性决策把工作重心转移到经济建设上来开启改革开放新时代！", "no": "最重要意义：做出改革开放决策！此前工作重心在政治运动此后转向经济建设改变中国命运。"},
+    {"q": "三大改造完成（1956年）的历史意义？", "opts": ["新中国成立", "社会主义制度在中国基本建立", "改革开放启动", "一五计划超额完成"], "ans": 1, "ok": "三大改造于1956年基本完成标志社会主义制度在中国基本建立中国进入社会主义初级阶段。", "no": "三大改造完成标志社会主义制度基本建立！1956年是中国重要节点中国进入社会主义社会。"},
+    {"q": "一国两制最早为解决什么问题提出？", "opts": ["香港问题", "澳门问题", "台湾问题", "西藏问题"], "ans": 2, "ok": "一国两制最早是邓小平为解决台湾问题提出后来首先应用于香港（1997年）和澳门（1999年）回归取得巨大成功。", "no": "一国两制最早为台湾问题提出！这一构想后来首先在香港澳门回归中成功实践。"},
+    {"q": "社会主义市场经济体制哪年确立？", "opts": ["1978年", "1984年", "1992年（中共十四大）", "2001年"], "ans": 2, "ok": "1992年中共十四大明确提出建立社会主义市场经济体制改革目标是改革开放重大突破标志经济体制改革进入新阶段。", "no": "是1992年中共十四大！1978年改革开放开始1992年正式确立社会主义市场经济体制目标。"},
+    {"q": "土地改革的内容和意义？", "opts": ["建立集体农庄", "废除封建地主土地所有制农民获得土地实现耕者有其田", "发展资本主义农业", "保持封建土地制度"], "ans": 1, "ok": "土地改革废除延续两千多年的封建地主土地所有制约3亿无地少地农民分得土地实现耕者有其田极大解放农村生产力。", "no": "内容：废除封建地主土地所有制农民分得土地！意义：3亿农民获土地耕者有其田解放农村生产力。"},
+    {"q": "一五计划重点是什么？", "opts": ["发展轻工业", "优先发展重工业", "发展农业", "发展服务业"], "ans": 1, "ok": "一五计划（1953—1957年）优先发展重工业在苏联援助下建设156个重点项目（鞍钢长春一汽沈阳机床等）为工业化奠基。", "no": "一五计划重点是优先发展重工业！156个苏联援助项目奠定中国工业化基础。"},
+    {"q": "邓小平南巡讲话核心内容和意义？", "opts": ["宣布退休", "发展才是硬道理推动改革深入加快市场经济步伐", "否定改革开放", "宣布实行计划经济"], "ans": 1, "ok": "1992年南巡讲话强调发展才是硬道理不管黑猫白猫抓到老鼠就是好猫坚定改革开放方向推动改革进入新阶段。", "no": "南巡讲话核心：发展才是硬道理！邓小平南方视察发表讲话强调坚持改革开放不动摇。"},
+    {"q": "香港澳门分别在哪年回归？", "opts": ["1997年和1999年", "1999年和1997年", "都在1997年", "都在1999年"], "ans": 0, "ok": "1997年7月1日香港回归1999年12月20日澳门回归。一国两制从构想变为现实是民族伟大复兴重要里程碑。", "no": "香港1997年回归澳门1999年回归！两者都是在一国两制方针指导下顺利回归洗雪百年国耻。"},
+    {"q": "中国加入WTO在哪一年？", "opts": ["1992年", "1997年", "2001年", "2008年"], "ans": 2, "ok": "2001年中国正式加入世界贸易组织（WTO）更深融入世界经济体系促进中国经济高速增长和国际化进程。", "no": "2001年加入WTO！加入世贸组织是中国对外开放重要里程碑中国更加深入融入全球经济。"},
+    {"q": "大跃进留下的教训是什么？", "opts": ["可以脱离实际追求高速度", "经济建设必须遵循客观规律不能急躁冒进", "社会主义可以一步到位", "群众运动可解决一切"], "ans": 1, "ok": "大跃进中高指标浮夸风瞎指挥严重脱离实际加上自然灾害导致严重困难。教训：经济建设必须遵循客观规律不能违背科学。", "no": "教训：经济建设必须遵循客观规律！急于求成脱离实际会造成严重后果。"},
+    {"q": "家庭联产承包责任制是什么？", "opts": ["恢复封建土地制度", "农村改革中土地集体所有家庭承包经营极大激发农民积极性", "集体农庄制度", "取消农业生产"], "ans": 1, "ok": "1978年后农村实行家庭联产承包责任制（包产到户）交够国家留足集体剩下都是自己极大激发了农民生产积极性。", "no": "家庭联产承包责任制：土地集体所有家庭承包经营！交够国家留足集体剩下自己的是农村改革重大突破。"},
+    {"q": "一带一路何时提出？", "opts": ["2001年", "2013年", "1992年", "2020年"], "ans": 1, "ok": "2013年习近平提出丝绸之路经济带和21世纪海上丝绸之路（一带一路）推动沿线国家互联互通和共同发展。", "no": "2013年提出一带一路！丝绸之路经济带+21世纪海上丝绸之路是新时代对外开放和合作重大倡议。"},
+    {"q": "中国梦核心内容是什么？", "opts": ["恢复古代帝国", "国家富强民族振兴人民幸福", "只有经济发展", "恢复传统文化"], "ans": 1, "ok": "2012年习近平提出中国梦核心内涵：国家富强民族振兴人民幸福。实现中华民族伟大复兴是近代以来最伟大梦想。", "no": "中国梦核心：国家富强民族振兴人民幸福！三者统一体现中华民族伟大复兴共同愿望。"},
+    {"q": "脱贫攻坚取得什么成就？", "opts": ["效果一般", "2020年近1亿农村贫困人口全部脱贫创人类减贫史奇迹", "没有成效", "只帮助部分人"], "ans": 1, "ok": "2020年中国如期完成脱贫攻坚目标任务近1亿农村贫困人口全部脱贫832个贫困县全部摘帽创造人类减贫史上奇迹。", "no": "近1亿农村贫困人口全部脱贫！2020年全面建成了小康社会消除绝对贫困。"},
+    {"q": "新发展理念包括哪些？", "opts": ["改革开放", "创新协调绿色开放共享", "独立自主", "三面红旗"], "ans": 1, "ok": "新发展理念（五大发展理念）：创新（动力）协调（平衡）绿色（人与自然和谐）开放（内外联动）共享（公平正义）。", "no": "新发展理念：创新协调绿色开放共享！是习近平新时代中国特色社会主义思想的重要内容。"},
+    {"q": "文革的教训是什么？", "opts": ["文革是正确的", "必须坚持以经济建设为中心健全民主法制防止个人专断", "文革促进发展", "没有任何教训"], "ans": 1, "ok": "文革是建国以来最严重挫折教训：必须坚持以经济建设为中心健全社会主义民主法制防止个人崇拜和个人专断。", "no": "教训：必须坚持以经济建设为中心！不能以阶级斗争为纲必须集中力量发展经济健全法制。"},
+    {"q": "抗美援朝的意义是什么？", "opts": ["没有意义", "保卫国家安全提高国际地位打出军威国威", "中国失败了", "是一场失败战争"], "ans": 1, "ok": "抗美援朝（1950—1953年）保卫中国国家安全挫败美国侵略朝鲜威胁中国企图打出军威国威极大提高新中国国际地位和民族自信心。", "no": "意义：保卫国家安全提高国际地位！打出军威国威中国人民志愿军捍卫国家尊严和地区和平。"}
+  ]
+},
+
+};
+
+// ══════════════════════════════════════════
+//  状态
+// ══════════════════════════════════════════
+let currentUnit = 1;
+let currentTab = 'knowledge';
+let openCards = {};
+let openChars = {};
+let quizState = { idx:0, chosen:null, score:0, results:[], done:false };
+
+// ══════════════════════════════════════════
+//  渲染
+// ══════════════════════════════════════════
+function selectUnit(n) {
+  currentUnit = n;
+  openCards = {}; openChars = {};
+  quizState = { idx:0, chosen:null, score:0, results:[], done:false };
+  document.querySelectorAll('.unit-btn').forEach((b,i) => b.classList.toggle('active', i===n-1));
+  render();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['knowledge','chars','quiz'][i]===tab);
+  });
+  document.querySelectorAll('.content').forEach((c,i) => {
+    c.classList.toggle('active', ['knowledge','chars','quiz'][i]===tab);
+  });
+  render();
+}
+
+function render() {
+  renderKnowledge();
+  renderChars();
+  renderQuiz();
+}
+
+function renderKnowledge() {
+  const data = UNITS[currentUnit];
+  if (!data) return;
+  const el = document.getElementById('tab-knowledge');
+  if (!data.knowledge) { el.innerHTML='<p style="color:rgba(245,230,200,0.5);text-align:center;padding:30px">本单元内容准备中…</p>'; return; }
+  el.innerHTML = data.knowledge.map((item, i) => {
+    const isOpen = openCards[i];
+    return `
+    <div class="card ${isOpen?'open':''}" id="card-${i}">
+      <div class="card-head" onclick="toggleCard(${i})">
+        <div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-sub">${item.sub}</div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="tags" style="margin-top:10px">
+          ${(item.tags||[]).map(([t,c])=>`<span class="tag tag-${c}">${t}</span>`).join('')}
+        </div>
+        ${(item.points||[]).map(([icon,text])=>`
+          <div class="kp"><span class="kp-icon">${icon}</span><span>${text}</span></div>
+        `).join('')}
+        ${item.mnemonic?`<div class="mnemonic">${item.mnemonic}</div>`:''}
+        ${item.tip?`<div class="tip">${item.tip}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(i) {
+  openCards[i] = !openCards[i];
+  const card = document.getElementById('card-'+i);
+  if (card) card.classList.toggle('open', openCards[i]);
+}
+
+function renderChars() {
+  const data = UNITS[currentUnit];
+  const el = document.getElementById('tab-chars');
+  if (!data || !data.chars) { el.innerHTML='<p style="color:rgba(245,230,200,0.5);text-align:center;padding:30px">本单元人物准备中…</p>'; return; }
+  el.innerHTML = `<div class="char-list">` + data.chars.map((c,i) => {
+    const isOpen = openChars[i];
+    return `
+    <div class="char-card ${isOpen?'open':''}" id="char-${i}">
+      <div class="char-head" onclick="toggleChar(${i})">
+        <div class="char-avatar">${c.e}</div>
+        <div class="char-info">
+          <div class="char-name">${c.n}</div>
+          <div class="char-title">${c.t}</div>
+          <span class="char-badge" style="background:${c.bc};color:#fff">${c.badge}</span>
+        </div>
+        <div class="char-arrow">▼</div>
+      </div>
+      <div class="char-body">${c.body}</div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function toggleChar(i) {
+  openChars[i] = !openChars[i];
+  const el = document.getElementById('char-'+i);
+  if (el) el.classList.toggle('open', openChars[i]);
+}
+
+function renderQuiz() {
+  const data = UNITS[currentUnit];
+  const el = document.getElementById('tab-quiz');
+  if (!data || !data.quiz) { el.innerHTML='<p style="color:rgba(245,230,200,0.5);text-align:center;padding:30px">本单元测验准备中…</p>'; return; }
+  const qs = data.quiz;
+  const s = quizState;
+
+  if (s.done) {
+    const pct = s.score / qs.length;
+    const [em, title, sub] = pct===1 ? ['🏆','满分！太厉害了！','这个单元你已完全掌握！'] :
+      pct>=.75 ? ['🌟','优秀！','再复习一下错误的题就完美了！'] :
+      pct>=.5  ? ['📚','加油！','还不错，继续复习可以更好！'] :
+                 ['💪','继续努力！','再看看知识点，然后重新挑战！'];
+    el.innerHTML = `<div class="score-box">
+      <div class="score-emoji">${em}</div>
+      <div class="score-title">${title}</div>
+      <div style="font-size:28px;color:#d4a017;margin:8px 0">${s.score} / ${qs.length} 题</div>
+      <div class="score-sub">${sub}</div>
+      <button class="score-restart" onclick="restartQuiz()">🔄 再来一次</button>
+    </div>`;
+    return;
+  }
+
+  const q = qs[s.idx];
+  const dots = qs.map((_,i) => {
+    let cls = 'qp-dot';
+    if (i < s.idx) cls += s.results[i] ? ' done' : ' wrong';
+    else if (i === s.idx) cls += ' cur';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  const opts = q.opts.map((o,i) => {
+    let cls = 'q-opt';
+    if (s.chosen !== null) {
+      if (i === q.ans) cls += ' correct';
+      else if (i === s.chosen) cls += ' wrong';
+    }
+    const disabled = s.chosen !== null ? 'disabled' : '';
+    return `<button class="${cls}" onclick="pickAnswer(${i})" ${disabled}><b>${['A','B','C','D'][i]}.</b> ${o}</button>`;
+  }).join('');
+
+  const feedback = s.chosen !== null ? `
+    <div class="q-feedback ${s.chosen===q.ans?'ok':'no'} show">
+      ${s.chosen===q.ans ? q.ok : q.no}
+    </div>
+    <button class="q-next show" onclick="nextQuestion()">
+      ${s.idx < qs.length-1 ? '下一题 →' : '查看结果 🎉'}
+    </button>` : '';
+
+  el.innerHTML = `
+    <div class="quiz-wrap">
+      <div class="quiz-progress">${dots}</div>
+      <div class="q-box">
+        <div class="q-label">第 ${s.idx+1} 题 · 共 ${qs.length} 题</div>
+        <div class="q-text">${q.q}</div>
+        <div class="q-opts">${opts}</div>
+        ${feedback}
+      </div>
+    </div>`;
+}
+
+function pickAnswer(i) {
+  if (quizState.chosen !== null) return;
+  const qs = UNITS[currentUnit].quiz;
+  if (!qs) return;
+  quizState.chosen = i;
+  if (i === qs[quizState.idx].ans) quizState.score++;
+  quizState.results[quizState.idx] = (i === qs[quizState.idx].ans);
+  renderQuiz();
+}
+
+function nextQuestion() {
+  const qs = UNITS[currentUnit].quiz;
+  if (!qs) return;
+  if (quizState.idx + 1 >= qs.length) {
+    quizState.done = true;
+  } else {
+    quizState.idx++;
+    quizState.chosen = null;
+  }
+  renderQuiz();
+}
+
+function restartQuiz() {
+  quizState = { idx:0, chosen:null, score:0, results:[], done:false };
+  renderQuiz();
+}
+
+// 初始化
+render();
+</script>
+<!-- 安装提示 -->
+<div id="install-banner" style="display:none;position:fixed;bottom:20px;left:12px;right:12px;background:linear-gradient(135deg,#3a1a00,#2a1200);border:1.5px solid rgba(212,160,23,0.5);border-radius:14px;padding:16px;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,0.6);animation:slideUp 0.4s ease-out">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="font-size:36px">📚</div>
+    <div style="flex:1">
+      <div style="color:#fde68a;font-weight:bold;font-size:14px;letter-spacing:1px">添加到桌面 · 离线可用</div>
+      <div style="color:rgba(245,230,200,0.6);font-size:11px;margin-top:3px">不用开电脑也能随时学习</div>
+    </div>
+    <button id="install-btn" onclick="installApp()" style="background:#c0392b;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:bold;cursor:pointer;letter-spacing:1px">安装</button>
+  </div>
+  <div id="ios-hint" style="display:none;margin-top:8px;font-size:11px;color:rgba(245,230,200,0.5);text-align:center">
+    👆 点浏览器底部 <span style="color:#d4a017">分享按钮</span> → <span style="color:#d4a017">添加到主屏幕</span>
+  </div>
+</div>
+<style>
+@keyframes slideUp{from{transform:translateY(80px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+<script>
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').style.display = 'block';
+  document.getElementById('install-btn').style.display = '';
+  document.getElementById('ios-hint').style.display = 'none';
+});
+
+window.addEventListener('load', () => {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isStandalone = navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+  if (isIOS && !isStandalone) {
+    setTimeout(() => {
+      document.getElementById('install-banner').style.display = 'block';
+      document.getElementById('install-btn').style.display = 'none';
+      document.getElementById('ios-hint').style.display = 'block';
+    }, 2000);
+  }
+  if (!isIOS && !isStandalone && !deferredPrompt) {
+    setTimeout(() => {
+      if (!deferredPrompt) {
+        document.getElementById('install-banner').style.display = 'block';
+        document.getElementById('install-btn').style.display = 'none';
+        document.getElementById('ios-hint').style.display = 'block';
+        document.getElementById('ios-hint').innerHTML = '👆 点浏览器菜单 <span style="color:#d4a017">添加到主屏幕</span> 即可离线使用';
+      }
+    }, 3000);
+  }
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('install-banner').style.display = 'none';
+    });
+  }
+}
+</script>
+</body>
+</html>
